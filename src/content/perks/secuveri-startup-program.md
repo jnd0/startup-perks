@@ -1,6 +1,6 @@
 ---
 company: secuveri
-title: secuveri startup program: up to CHF 5,000 in verification credits
+title: "secuveri startup program: up to CHF 5,000 in verification credits"
 summary: Up to CHF 5,000 in identity and age verification credits for the first 12 months, then 50% off standard pricing in year two.
 perkType: mixed
 amountDisplay: Up to CHF 5,000 in credits
