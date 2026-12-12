@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import {recentlyVerified} from "../../verification";
+import ProviderMark from "../../components/ProviderMark.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SubmitPerkModal from "../../components/SubmitPerkModal.astro";
 import { REDIRECTS } from "../../../functions/go/_map";
@@ -8,7 +10,6 @@ import { REDIRECTS } from "../../../functions/go/_map";
 export async function getStaticPaths() {
   const perks = await getCollection("perks");
   return perks
-    .filter((perk: CollectionEntry<"perks">) => perk.data.isActive)
     .map((perk: CollectionEntry<"perks">) => ({
     params: { slug: perk.id },
     props: { perk },
@@ -27,7 +28,7 @@ const trackedSlug = REDIRECTS[perk.id] ? perk.id : null;
 // Get related perks
 const allPerks = await getCollection("perks");
 const relatedPerks = allPerks
-  .filter((p: CollectionEntry<"perks">) => p.id !== perk.id && p.data.categories.some((c: string) => data.categories.includes(c)))
+  .filter((p: CollectionEntry<"perks">) => p.data.isActive && p.id !== perk.id && p.data.categories.some((c: string) => data.categories.includes(c)))
   .slice(0, 3);
 
 const repositoryUrl = import.meta.env.PUBLIC_REPO_URL ?? "https://github.com/jnd0/startup-perks";
@@ -44,7 +45,7 @@ const truncateText = (value: string, maxLength: number) => {
 };
 
 const pageTitle = `${data.company} Startup Credits and Perks | StartupPerks`;
-const rawDescription = normalizeSpaces(
+const rawDescription = !data.isActive ? "Archived listing. Check the provider for current terms." : normalizeSpaces(
   `${data.company} startup perk offers ${data.amountDisplay}. Eligibility: ${data.eligibility}. Includes source links and category details.`
 );
 const pageDescription = truncateText(rawDescription, 160);
@@ -63,22 +64,12 @@ const offerEntity: Record<string, unknown> = {
   availability: data.isActive
     ? "https://schema.org/InStock"
     : "https://schema.org/Discontinued",
-  seller: {
-    "@id": organizationId,
-  },
+  seller: { "@type": "Organization", name: data.company },
   eligibleRegion: data.regions.map((region: string) => ({
     "@type": "Place",
     name: region,
   })),
 };
-
-if (typeof data.creditValueUsd === "number") {
-  offerEntity.priceSpecification = {
-    "@type": "PriceSpecification",
-    priceCurrency: data.currency,
-    price: data.creditValueUsd,
-  };
-}
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -152,13 +143,13 @@ const structuredData = {
   canonicalUrl={canonicalUrl}
   ogType="article"
   noindex={noindex}
-  structuredData={structuredData}
+  structuredData={data.isActive ? structuredData : undefined}
 >
   <main class="page-shell">
     <nav class="back-nav">
       <a href="/" class="back-link">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Ledger</span>
+        <span>All perks</span>
       </a>
     </nav>
 
@@ -166,21 +157,20 @@ const structuredData = {
       <header class="detail-header">
         <div class="header-main">
           <div class="brand-row">
-            <span class="co-name">{data.company}</span>
-            {data.verified && <span class="verified-pill">Verified</span>}
+            <ProviderMark slug={perk.id} company={data.company}/><span class="co-name">{data.company}</span>
+            {recentlyVerified(data) && <span class="verified-pill">Verified</span>}
           </div>
           <h1 class="title">
-            {data.amountDisplay}
+            {data.isActive ? data.amountDisplay : "Offer unavailable"}
           </h1>
-          <p class="summary-lead">{data.summary}</p>
+          <p class="summary-lead">{data.isActive ? data.summary : "This offer is closed or could not be confirmed. See the provider for current terms."}</p>
         </div>
         
         <div class="header-action-box">
-          <a href={trackedSlug ? `/go/${trackedSlug}/` : data.applyUrl} target="_blank" rel="noopener noreferrer" class="button button-primary large">
-            Claim Offer
+          {data.isActive ? <a href={trackedSlug ? `/go/${trackedSlug}/` : data.applyUrl} target="_blank" rel="noopener noreferrer" class="button button-primary large">
+            Visit provider
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-          <p class="action-note">Official {data.company} Startup Program</p>
+          </a> : <a class="button" href="/">Browse active perks</a>}
         </div>
       </header>
 
@@ -189,13 +179,11 @@ const structuredData = {
           <section class="info-section">
             <h2>The Perk</h2>
             <div class="prose">
-              <p>{data.title}</p>
-              <p>{data.summary}</p>
-              <Content />
+              {data.isActive ? <Content /> : <p>Archived listing</p>}
             </div>
           </section>
 
-          <section class="info-section">
+          {data.isActive && <section class="info-section">
             <h2>Eligibility</h2>
             <div class="eligibility-card">
               <p>{data.eligibility}</p>
@@ -210,7 +198,7 @@ const structuredData = {
                 </div>
               </div>
             </div>
-          </section>
+          </section>}
         </div>
 
         <aside class="side-column">
@@ -218,8 +206,8 @@ const structuredData = {
             <h2>Details</h2>
             <dl class="meta-list">
               <div class="meta-item">
-                <dt>Last Audited</dt>
-                <dd>{data.lastVerified.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</dd>
+                <dt>Last reviewed</dt>
+                <dd>{data.lastVerified.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })}</dd>
               </div>
               <div class="meta-item">
                 <dt>Category</dt>

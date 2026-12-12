@@ -16,6 +16,7 @@
     "astro": "^5.17.1"
   },
   "devDependencies": {
+    "@iconify-json/logos": "^1.2.21",
     "wrangler": "^4.132.0"
   }
 }

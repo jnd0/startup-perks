@@ -1,13 +1,14 @@
 ---
 company: PostHog
 title: PostHog for Startups product analytics credits
-summary: PostHog startup programs can provide usage credits and discounted access for early-stage product teams.
+summary: Credits for 12 months of eligible PostHog products including analytics and session replay.
 perkType: credit
-amountDisplay: Up to $50,000 in credits (program-dependent)
+amountDisplay: $50,000 in PostHog credits
 creditValueUsd: 50000
 currency: USD
-eligibility: Early startups, commonly through startup partner ecosystems.
+eligibility: Companies under two years old with less than $5 million raised. Use a company email and check account requirements.
 fundingStages:
+  - Bootstrapped
   - Pre-seed
   - Seed
   - Series A
@@ -16,11 +17,11 @@ regions:
 categories:
   - Analytics
   - Developer Tools
-applyUrl: https://posthog.com/handbook/brand/startups
-sourceUrl: https://posthog.com/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: https://posthog.com/startups
+sourceUrl: https://posthog.com/startups
+lastVerified: 2026-12-12
+verified: true
 isActive: true
 ---
 
-Program limits and qualification criteria can change. Validate current credit terms on official PostHog channels.
+Apply from a paid plan. Credits are issued once per founder and organization. AI tools and certain other services are excluded.

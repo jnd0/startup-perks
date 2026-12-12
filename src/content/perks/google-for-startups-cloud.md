@@ -1,12 +1,12 @@
 ---
 company: Google Cloud
 title: Google for Startups Cloud Program credits
-summary: Google for Startups Cloud Program offers credits and technical guidance for startups building and scaling on Google Cloud.
+summary: Google Cloud offers a starter tier and larger two-year packages for funded startups.
 perkType: credit
-amountDisplay: Up to $100,000 in credits
-creditValueUsd: 100000
+amountDisplay: Up to $350,000 in Google Cloud credits
+creditValueUsd: 350000
 currency: USD
-eligibility: Early-stage startups with a validated product and fit for Google Cloud partner pathways.
+eligibility: Start is for startups under two years old with a working MVP and plans to raise funding. Scale tracks require qualifying pre-seed to Series A funding.
 fundingStages:
   - Bootstrapped
   - Pre-seed
@@ -20,9 +20,13 @@ categories:
   - AI
 applyUrl: https://cloud.google.com/startup
 sourceUrl: https://cloud.google.com/startup
-lastVerified: 2026-02-05
+lastVerified: 2026-12-12
 verified: true
 isActive: true
 ---
 
-Program tracks and benefit limits can vary over time. Confirm your exact region and tier when applying.
+- **Start** offers up to $2,000 for eligible early teams.
+- **Scale** offers up to $200,000 for funded startups.
+- **Scale AI** offers up to $350,000 over two years for qualifying AI startups.
+
+Check the program rules for previous credit usage, eligible services and second-year cost sharing.

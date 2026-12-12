@@ -1,0 +1,44 @@
+---
+import { icons } from "@iconify-json/logos";
+const { company, slug } = Astro.props;
+const aliases: Record<string, string> = {
+  "x-hr-work-os": "shor",
+  "google-for-startups-cloud": "google-cloud",
+  "github-copilot-for-startups": "github",
+  "twilio-segment-for-startups": "segment",
+  "microsoft-founders-hub": "microsoft",
+  "aws-activate": "aws",
+  "mistral-ai-ambassador": "mistral-ai",
+  "newrelic-freetier": "new-relic",
+  "ibm-cloud-startup": "ibm",
+};
+const name = aliases[slug] || slug.split("-")[0];
+const mark = icons.icons[name + "-icon"] ?? icons.icons[name];
+const src =
+  mark &&
+  "data:image/svg+xml," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mark.width ?? icons.width ?? 16} ${mark.height ?? icons.height ?? 16}">${mark.body}</svg>`,
+    );
+---
+
+<span class="mark" aria-hidden="true">
+  {src ? <img src={src} width="27" height="27" alt="" loading="lazy" /> : company.slice(0, 1)}
+</span>
+<style>
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border: 1px solid #dfe5ea;
+    border-radius: 12px;
+    flex-shrink: 0;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  img {
+    object-fit: contain;
+  }
+</style>

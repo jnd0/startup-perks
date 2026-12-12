@@ -1,10 +1,10 @@
 ---
 company: OpenAI
 title: OpenAI startup credits via partner programs
-summary: OpenAI startup benefits are commonly distributed through partner ecosystems and accelerator programs.
+summary: OpenAI offers API credits and technical support through eligible venture capital partners.
 perkType: credit
-amountDisplay: Credits vary by program and partner
-eligibility: Startups accepted into partner programs that include OpenAI credits or discounts.
+amountDisplay: Partner credits and support
+eligibility: Ask your investor whether they participate in the OpenAI startup program.
 fundingStages:
   - Pre-seed
   - Seed
@@ -14,11 +14,11 @@ regions:
 categories:
   - AI
   - Developer Tools
-applyUrl: https://openai.com/
-sourceUrl: https://openai.com/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: https://openai.com/business/why-openai/startups/
+sourceUrl: https://openai.com/business/why-openai/startups/
+lastVerified: 2026-12-12
+verified: true
 isActive: true
 ---
 
-There is no single universal startup package; benefit amounts vary by accelerator and partner route.
+Check the partner route with your VC. OpenAI does not publish a universal credit amount on its startup page.

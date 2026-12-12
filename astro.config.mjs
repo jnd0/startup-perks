@@ -7,8 +7,11 @@ const site = process.env.PUBLIC_SITE_URL ?? 'https://startup-perks.com';
 
 const REDIRECT_MAP_FILE = 'functions/go/_map.ts';
 
+const inactivePerks = new Set();
+
 function buildRedirectMap(rootDir) {
   const perksDir = path.join(rootDir, 'src/content/perks');
+  inactivePerks.clear();
   const redirects = {};
   if (!fs.existsSync(perksDir)) return redirects;
   for (const file of fs.readdirSync(perksDir)) {
@@ -16,7 +19,10 @@ function buildRedirectMap(rootDir) {
     const raw = fs.readFileSync(path.join(perksDir, file), 'utf8');
     const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     if (!frontmatter) continue;
-    if (/^isActive:\s*false\s*$/m.test(frontmatter[1])) continue;
+    if (/^isActive:\s*false\s*$/m.test(frontmatter[1])) {
+      inactivePerks.add('/perks/' + file.replace(/\.md$/, '') + '/');
+      continue;
+    }
     const applyUrl = frontmatter[1].match(/^applyUrl:\s*['"]?(\S+?)['"]?\s*$/m);
     if (!applyUrl) continue;
     redirects[file.replace(/\.md$/, '')] = applyUrl[1];
@@ -25,7 +31,8 @@ function buildRedirectMap(rootDir) {
 }
 
 function writeRedirectMap(rootDir) {
-  const redirects = process.env.DISABLE_REDIRECTS === '1' ? {} : buildRedirectMap(rootDir);
+  const active = buildRedirectMap(rootDir);
+  const redirects = process.env.DISABLE_REDIRECTS === '1' ? {} : active;
   const entries = Object.keys(redirects)
     .sort()
     .map((slug) => `  ${JSON.stringify(slug)}: ${JSON.stringify(redirects[slug])},`)
@@ -74,5 +81,5 @@ function redirectMap() {
 // https://astro.build/config
 export default defineConfig({
   site,
-  integrations: [sitemap(), redirectMap()],
+  integrations: [redirectMap(), sitemap({ filter: url => !inactivePerks.has(new URL(url).pathname) })],
 });

@@ -73,7 +73,7 @@ Notes:
 
 ## Outbound click tracking
 
-Outbound "Claim Offer" links on perk pages go through a private redirect route instead of linking directly to the provider:
+Outbound "Visit provider" links on perk pages go through a private redirect route instead of linking directly to the provider:
 
 ```text
 /perks/shor-payroll/  ->  Claim Offer  ->  /go/shor-payroll/  ->  302 to the perk's applyUrl
@@ -202,3 +202,18 @@ You can also use the homepage `Submit perk` form to generate a valid perk file a
 
 - Code in this repository is licensed under `Apache-2.0` (see `LICENSE`).
 - Perk/content data in `src/content/perks/` is licensed under `CC BY 4.0` (see `LICENSE-CONTENT`).
+
+## Directory and sponsorship
+
+Search, category, funding stage, sort and verified filters are encoded in the URL.
+Saved offers use the current browser's local storage. The check mark requires
+both `verified: true` and a review within 90 days of the build. Rebuild regularly
+to age out badges. Inactive listings retain their archived URL but are excluded
+from results, the sitemap, related suggestions and tracking redirects.
+
+The enquiry page at `/advertise/` uses the existing contact mailbox. To run a
+campaign, set `PUBLIC_SPONSOR_PERK` to the slug of an approved active offer and
+rebuild. Unset it and rebuild when the campaign ends. A separate sponsored link
+uses the provider's HTTPS application URL with UTM parameters. The provider
+measures attribution. This does not change rankings or verification.
+Provider marks come from the Iconify Logos collection and belong to their owners.
