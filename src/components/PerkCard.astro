@@ -1,4 +1,6 @@
 ---
+import ProviderMark from "./ProviderMark.astro";
+import { recentlyVerified } from "../verification";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -11,6 +13,7 @@ const { data } = perk;
 const searchable = [
   data.company,
   data.title,
+  data.amountDisplay,
   data.summary,
   data.eligibility,
   ...data.categories,
@@ -22,215 +25,200 @@ const searchable = [
 
 <article
   class="perk-row"
+  data-slug={perk.id}
   data-search={searchable}
   data-categories={data.categories.join("|").toLowerCase()}
   data-stages={data.fundingStages.join("|").toLowerCase()}
-  data-verified={String(data.verified)}
+  data-verified={String(recentlyVerified(data))}
   data-credit={String(data.creditValueUsd ?? 0)}
   data-company={data.company.toLowerCase()}
   data-last-verified={String(data.lastVerified.getTime())}
 >
-  <div class="perk-cell provider">
-    <div class="provider-content">
-      <span class="co-name">{data.company}</span>
-      {data.verified && (
-        <span class="verified-badge" title="Verified Registry Entry">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <div class="company">
+    <ProviderMark company={data.company} slug={perk.id} />
+    <div>
+      <strong>{data.company}</strong>
+      {recentlyVerified(data) && (
+        <span
+          class="verified"
+          title="Checked against the provider within 90 days"
+          aria-label="Recently verified"
+        >
+          ✓
         </span>
       )}
+      <small>{data.categories.slice(0, 2).join(" · ")}</small>
     </div>
   </div>
-
-  <div class="perk-cell entry">
-    <h3>{data.title}</h3>
-    <p class="summary">{data.summary}</p>
+  <div class="offer">
+    <h3>{data.amountDisplay}</h3>
+    <p>{data.summary}</p>
   </div>
-
-  <div class="perk-cell tags">
-    <div class="tag-stack">
-      <div class="tags-row">
-        {data.categories.slice(0, 2).map((cat: string) => <span class="tag-pill">{cat}</span>)}
-      </div>
-      <div class="tags-row secondary">
-        {data.fundingStages.slice(0, 1).map((stage: string) => <span class="tag-pill stage">{stage}</span>)}
-      </div>
-    </div>
+  <div class="stages">
+    {data.fundingStages.slice(0, 2).map((stage) => (
+      <span>{stage}</span>
+    ))}
+    {data.fundingStages.length > 2 && (
+      <span title={data.fundingStages.slice(2).join(", ")}>+{data.fundingStages.length - 2}</span>
+    )}
   </div>
-
-  <div class="perk-cell status">
-    <a href={`/perks/${perk.id}/`} class="examine-link">
-      <span>Details</span>
-      <span class="sr-only"> for {data.company} startup perk</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-    </a>
-  </div>
+  <a href={`/perks/${perk.id}/`} aria-label={`View ${data.company} perk`}>
+    View perk <span aria-hidden="true">→</span>
+  </a>
+  <button
+    type="button"
+    class="bookmark"
+    data-save={perk.id}
+    aria-label={`Save ${data.company} perk`}
+    aria-pressed="false"
+  >
+    <svg
+      width="18"
+      height="19"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+    </svg>
+  </button>
 </article>
-
 <style>
   .perk-row {
     display: grid;
-    grid-template-columns: 180px 1fr 220px 100px;
-    border-bottom: 1px solid var(--line);
-    background: #fff;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    grid-template-columns: var(--cols);
+    gap: 18px;
+    align-items: center;
+    border-top: 1px solid #e5e9ec;
+    padding: 21px 24px;
     position: relative;
+    background: white;
+    transition: background 0.16s;
   }
-
-  .perk-row:last-child {
-    border-bottom: none;
-  }
-
   .perk-row:hover {
-    background-color: #fcfcfc;
-    transform: scale(1.001);
-    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
-    z-index: 1;
+    background: #fafdf5;
   }
-
-  .perk-cell {
-    padding: 1.25rem 2rem;
+  .company,
+  .stages,
+  a {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .provider {
-    border-right: 1px solid #f1f5f9;
-    overflow: hidden;
-  }
-
-  .provider-content {
-    display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    line-height: 1;
+    gap: 12px;
   }
-
-  .co-name {
-    font-weight: 800;
-    font-size: 0.9rem;
-    letter-spacing: -0.01em;
-    color: #0f172a;
-    line-height: 1;
+  .company {
+    letter-spacing: -0.03em;
   }
-
-  .verified-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 14px;
-    height: 14px;
-    background: var(--highlight);
-    color: #000;
-    border-radius: 50%;
-    flex-shrink: 0;
-    line-height: 1;
-    vertical-align: middle;
-  }
-
-  .entry {
-    border-right: 1px solid #f1f5f9;
-  }
-
+  strong,
   h3 {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: #0f172a;
+    font-size: 15px;
+    font-weight: 800;
   }
-
-  .summary {
-    margin: 0.25rem 0 0;
-    font-size: 0.8rem;
-    color: #64748b;
-    line-height: 1.4;
+  small {
+    display: block;
+    font-size: 12px;
+    color: #5b677a;
+    margin-top: 3px;
+    letter-spacing: 0;
+  }
+  .verified {
+    background: #06795b;
+    color: white;
+    display: inline-grid;
+    place-items: center;
+    font-size: 10px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin-left: 5px;
+    vertical-align: 2px;
+  }
+  h3,
+  p {
+    margin: 0;
+  }
+  p {
+    font-size: 13px;
+    color: #536176;
+    margin-top: 4px;
+    line-height: 1.55;
     display: -webkit-box;
-    -webkit-line-clamp: 1;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-
-  .tags {
-    border-right: 1px solid #f1f5f9;
-  }
-
-  .tag-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .tags-row {
-    display: flex;
+  .stages {
+    gap: 5px;
     flex-wrap: wrap;
-    gap: 0.3rem;
   }
-
-  .tag-pill {
-    font-family: var(--font-ui);
-    font-size: 0.6rem;
+  .stages span {
+    background: #f3f5f8;
+    color: #43516a;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
     font-weight: 700;
-    color: #475569;
-    background: #f1f5f9;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
   }
-
-  .tag-pill.stage {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    color: #64748b;
-  }
-
-  .examine-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.4rem;
-    font-size: 0.75rem;
+  a {
+    font-size: 13px;
     font-weight: 800;
-    color: #94a3b8;
-    transition: all 0.2s;
-    width: 100%;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    gap: 7px;
   }
-
-  .perk-row:hover .examine-link {
-    color: #000;
+  a span {
+    font-size: 19px;
   }
-
-  .examine-link svg {
-    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    width: 12px;
-    height: 12px;
+  a:after {
+    position: absolute;
+    inset: 0;
+    content: "";
   }
-
-  .perk-row:hover .examine-link svg {
-    transform: translateX(4px);
+  a:hover {
+    text-decoration: underline;
   }
-
-  @media (max-width: 1100px) {
+  button {
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    color: #738196;
+    cursor: pointer;
+    padding: 7px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+  }
+  button:hover,
+  button[aria-pressed="true"] {
+    color: #142035;
+    background: #ddf9b7;
+  }
+  button[aria-pressed="true"] svg {
+    fill: currentColor;
+  }
+  @media (max-width: 990px) {
+    .stages {
+      display: none;
+    }
+  }
+  @media (max-width: 730px) {
     .perk-row {
-      grid-template-columns: 1fr;
-      padding: 1rem;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      padding: 18px;
     }
-    .perk-cell {
-      padding: 0.5rem 0;
-      border: none;
+    .offer {
+      grid-column: 1/-1;
     }
-    .status {
-      border-top: 1px solid #f1f5f9;
-      margin-top: 0.5rem;
-      padding-top: 0.75rem;
+    .bookmark {
+      grid-area: 1/2;
+      justify-self: end;
     }
-    .examine-link {
-      justify-content: space-between;
+    .stages {
+      display: flex;
     }
-    .summary {
-      -webkit-line-clamp: 2;
+    a {
+      justify-self: end;
     }
   }
 </style>

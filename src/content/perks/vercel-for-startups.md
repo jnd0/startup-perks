@@ -1,12 +1,12 @@
 ---
 company: Vercel
 title: Vercel for Startups platform credits
-summary: Vercel for Startups provides startup-focused platform credits and support through partner ecosystems.
+summary: Vercel for Startups offers Enterprise access, support and a flexible commitment for platform usage.
 perkType: credit
-amountDisplay: Up to $200,000 in platform credits (program-dependent)
-creditValueUsd: 200000
+amountDisplay: Up to $30,000 in flexible commitment
+creditValueUsd: 30000
 currency: USD
-eligibility: Early-stage startups, typically through approved startup partners, incubators, or VC programs.
+eligibility: Eligible startups must meet Vercel’s program criteria. Check your accelerator or investor for partner access.
 fundingStages:
   - Pre-seed
   - Seed
@@ -18,9 +18,9 @@ categories:
   - Developer Tools
 applyUrl: https://vercel.com/startups
 sourceUrl: https://vercel.com/startups
-lastVerified: 2026-02-06
-verified: false
+lastVerified: 2026-12-12
+verified: true
 isActive: true
 ---
 
-Benefit amounts and eligibility can vary by partner and cohort. Confirm current terms before applying.
+The maximum Flexible Commitment Amount is $30,000. Confirm the included services and terms with Vercel before budgeting.

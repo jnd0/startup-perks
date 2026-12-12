@@ -1,5 +1,5 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #fbfcfd;
   --surface: #ffffff;
   --surface-raised: #ffffff;
   --fg: #0f172a;
@@ -149,3 +149,7 @@ a {
     padding: 0 1rem;
   }
 }
+
+[hidden] {display:none !important}
+button,select,input {font-family:inherit}
+:focus-visible {outline:3px solid #46804e; outline-offset:3px}

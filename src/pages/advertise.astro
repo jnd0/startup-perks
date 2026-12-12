@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Sponsor StartupPerks"
+  description="Reach founders looking for cloud credits and startup offers."
+  canonicalUrl={new URL("/advertise/", Astro.site).href}
+>
+  <main class="page-shell">
+    <a href="/">← Back to StartupPerks</a>
+    <h1>Reach founders as they choose their stack.</h1>
+    <p>
+      Introduce your startup program through a clearly labelled placement. Every listing can still be
+      submitted and reviewed for free.
+    </p>
+    <section>
+      <h2>30-day pilot</h2>
+      <p>
+        We’ll agree on a placement, dates and a campaign link before you book. Use your own analytics to track
+        applications. We don’t guarantee signups or sell verification, rankings or founder data.
+      </p>
+      <a
+        class="button button-primary"
+        href="mailto:admin@startup-perks.com?subject=StartupPerks%20sponsorship&body=Company%3A%0AOffer%20URL%3A%0APreferred%20dates%3A"
+      >
+        Request availability ↗
+      </a>
+    </section>
+    <a href="/?openModal=true">Submit a free listing →</a>
+  </main>
+</BaseLayout>
+<style>
+  main {
+    max-width: 750px;
+    padding-block: 64px;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+  }
+  p {
+    color: #506078;
+    line-height: 1.7;
+  }
+  section {
+    margin: 30px 0;
+    background: #fff;
+    border: 1px solid #dae1e9;
+    border-top: 6px solid var(--highlight);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  h2 {
+    margin: 0;
+  }
+  a {
+    font-weight: 750;
+  }
+</style>

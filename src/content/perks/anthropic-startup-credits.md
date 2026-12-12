@@ -1,11 +1,10 @@
 ---
 company: Anthropic
 title: Anthropic Claude startup credits
-summary: Free API credits for startups building with Claude. Anthropic offers credits through partner programs and accelerator ecosystems.
+summary: The current Claude for Startups cohort is full and applications are closed.
 perkType: credit
-amountDisplay: Credits vary by program ($1K-$100K+)
-creditValueUsd: 25000
-eligibility: Startups accepted into partner programs or accelerator programs that include Anthropic credits.
+amountDisplay: Applications closed
+eligibility: For early-stage founders. Check the program page for future cohorts.
 fundingStages:
   - Pre-seed
   - Seed
@@ -16,11 +15,11 @@ regions:
 categories:
   - AI
   - Developer Tools
-applyUrl: https://www.anthropic.com/startups
-sourceUrl: https://www.anthropic.com/startups
-lastVerified: 2026-02-14
-verified: true
-isActive: true
+applyUrl: https://claude.com/programs/startups
+sourceUrl: https://claude.com/programs/startups
+lastVerified: 2026-12-12
+verified: false
+isActive: false
 ---
 
-Anthropic supports startups through partner programs and accelerator ecosystems. Credit amounts vary based on the partner program and startup eligibility.
+Anthropic offers tools, events and partner benefits to members. Check for updates before planning around this program.

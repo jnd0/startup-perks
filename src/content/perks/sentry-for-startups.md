@@ -1,13 +1,14 @@
 ---
 company: Sentry
 title: Sentry for Startups observability credits
-summary: Sentry for Startups offers qualifying companies access to discounted or credited observability tooling.
+summary: Get 12 months of credits and priority support for error tracking and performance monitoring.
 perkType: credit
-amountDisplay: Up to $50,000 in credits (program-dependent)
-creditValueUsd: 50000
+amountDisplay: Up to $5,000 in Sentry credits
+creditValueUsd: 5000
 currency: USD
-eligibility: Early-stage startups, generally through startup programs or approved ecosystem partners.
+eligibility: Founded within two years, less than $5 million in venture capital and new to paying for Sentry.
 fundingStages:
+  - Bootstrapped
   - Pre-seed
   - Seed
   - Series A
@@ -16,11 +17,11 @@ regions:
 categories:
   - Developer Tools
   - Monitoring
-applyUrl: https://sentry.io/for/startups/
-sourceUrl: https://sentry.io/for/startups/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: https://sentry.io/for/startups/apply/
+sourceUrl: https://sentry.io/for/startups/apply/
+lastVerified: 2026-12-12
+verified: true
 isActive: true
 ---
 
-Benefit caps and access model can vary. Confirm the current startup offer on Sentry's official page.
+Apply with your company and funding details. Confirm eligible products before budgeting.

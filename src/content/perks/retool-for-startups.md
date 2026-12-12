@@ -1,13 +1,14 @@
 ---
 company: Retool
 title: Retool for Startups developer credits
-summary: Retool startup offerings may include credits or plan discounts for internal tool development.
-perkType: credit
-amountDisplay: Up to $60,000 in credits (program-dependent)
+summary: Retool offers a 100% discount on monthly Team or Business plans for one year.
+perkType: discount
+amountDisplay: One year free, up to $60,000
 creditValueUsd: 60000
 currency: USD
-eligibility: Early-stage startups in partner ecosystems or approved startup channels.
+eligibility: New customers through Series A, founded within 10 years, with under $10 million raised. Bootstrapped startups can apply.
 fundingStages:
+  - Bootstrapped
   - Pre-seed
   - Seed
   - Series A
@@ -17,10 +18,10 @@ categories:
   - Developer Tools
   - Productivity
 applyUrl: https://retool.com/startups
-sourceUrl: https://retool.com/
-lastVerified: 2026-02-06
-verified: false
+sourceUrl: https://retool.com/startups
+lastVerified: 2026-12-12
+verified: true
 isActive: true
 ---
 
-Program terms vary and may change over time. Confirm active startup plan details directly with Retool.
+The coupon cannot be combined with other sales discounts. Check the application instructions before upgrading.
