@@ -1,61 +1,282 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const audience = {
+  period: "30 days ending 24 December 2026",
+  visits: 1860,
+  pageViews: 3510,
+  homepageViews: 2000,
+};
+const homepageShare = Math.round((audience.homepageViews / audience.pageViews) * 100);
+const contact = "admin@startup-perks.com";
+const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Company%3A%20%0D%0AOffer%20URL%3A%20%0D%0APreferred%20dates%3A%20`;
 ---
 
 <BaseLayout
   title="Sponsor StartupPerks"
-  description="Reach founders looking for cloud credits and startup offers."
+  description="See StartupPerks audience figures and how a 30-day homepage sponsorship puts your offer in front of founders comparing startup tools."
   canonicalUrl={new URL("/advertise/", Astro.site).href}
 >
-  <main class="page-shell">
-    <a href="/">← Back to StartupPerks</a>
-    <h1>Reach founders as they choose their stack.</h1>
-    <p>
-      Introduce your startup program through a clearly labelled placement. Every listing can still be
-      submitted and reviewed for free.
-    </p>
-    <section>
-      <h2>30-day pilot</h2>
-      <p>
-        We’ll agree on a placement, dates and a campaign link before you book. Use your own analytics to track
-        applications. We don’t guarantee signups or sell verification, rankings or founder data.
-      </p>
-      <a
-        class="button button-primary"
-        href="mailto:admin@startup-perks.com?subject=StartupPerks%20sponsorship&body=Company%3A%0AOffer%20URL%3A%0APreferred%20dates%3A"
-      >
-        Request availability ↗
+  <div class="page-shell">
+    <header>
+      <a href="/" class="brand">
+        <img src="/favicon.svg" width="34" height="34" alt="" />
+        Startup<span>Perks</span>
       </a>
-    </section>
-    <a href="/?openModal=true">Submit a free listing →</a>
-  </main>
+      <a href="/?openModal=true">Submit a free listing →</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Reach founders <br />choosing their <em>tools.</em></h1>
+          <p>
+            Early-stage teams use StartupPerks to compare cloud credits, AI tools and software
+            discounts that fit their funding stage. Feature your offer above the directory for 30 days.
+          </p>
+          <a class="button button-primary" href={enquiry}>Ask about sponsorship ↗</a>
+        </div>
+        <img src="/launch.svg" width="490" height="230" alt="" />
+      </section>
+
+      <section class="audience" aria-labelledby="audience-title">
+        <div class="heading">
+          <h2 id="audience-title">Audience snapshot</h2>
+          <p>{audience.period}</p>
+        </div>
+        <dl>
+          <div>
+            <dt>Visits</dt>
+            <dd>{audience.visits.toLocaleString("en-GB")}</dd>
+          </div>
+          <div>
+            <dt>Total page views</dt>
+            <dd>{audience.pageViews.toLocaleString("en-GB")}</dd>
+          </div>
+          <div>
+            <dt>Homepage views</dt>
+            <dd>{audience.homepageViews.toLocaleString("en-GB")}</dd>
+          </div>
+        </dl>
+        <div class="breakdown">
+          <div class="bar" aria-hidden="true"><div style={{ width: homepageShare + "%" }}></div></div>
+          <p><strong>{homepageShare}%</strong> of page views were on the homepage.</p>
+        </div>
+        <p class="source">
+          Cloudflare Web Analytics estimates based on a 10% sample with bots excluded.
+          Repeat visits count. Page views don’t measure ad impressions.
+        </p>
+      </section>
+
+      <section class="pilot">
+        <div>
+          <h2>The 30-day pilot</h2>
+          <p>
+            Your company and offer appear in a row labelled <strong>Sponsored</strong> above the
+            listings on the default homepage. The row disappears when visitors search, filter,
+            change the sort order or open saved perks.
+          </p>
+          <p>
+            Visitors go directly to your application page through a tagged campaign link.
+            Use your analytics to track referrals and applications. We can’t guarantee signups.
+          </p>
+        </div>
+        <div>
+          <h2>Check availability</h2>
+          <p>
+            Email us your company name, offer link and preferred dates. We’ll review the offer
+            and confirm availability and terms privately before you book.
+          </p>
+          <a href={enquiry}>{contact} ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Listing reviews are free. Sponsorship never affects rankings or verification. We don’t sell founder data.</p>
+      <a href="/">Browse the directory →</a>
+    </footer>
+  </div>
 </BaseLayout>
+
 <style>
-  main {
-    max-width: 750px;
-    padding-block: 64px;
+  .page-shell {
+    max-width: 1140px;
   }
-  h1 {
-    font-size: clamp(36px, 6vw, 60px);
-    letter-spacing: -0.055em;
-    line-height: 1.12;
+  header, footer, .hero, .heading, .breakdown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
   }
-  p {
-    color: #506078;
-    line-height: 1.7;
+  header, footer {
+    padding-block: 1.5rem;
+    font-size: 0.875rem;
   }
-  section {
-    margin: 30px 0;
-    background: #fff;
-    border: 1px solid #dae1e9;
-    border-top: 6px solid var(--highlight);
-    border-radius: 16px;
-    padding: 28px;
-  }
-  h2 {
-    margin: 0;
+  header {
+    border-bottom: 1px solid #dae1e9;
   }
   a {
     font-weight: 750;
+  }
+  a:not(.button, .brand):hover, .pilot a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    font-size: clamp(1.15rem, 4vw, 1.5625rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+  }
+  .brand img {
+    margin-right: 0.5rem;
+  }
+  .brand span {
+    font-weight: 400;
+    color: #58697e;
+  }
+  h1, h2, p, dd {
+    margin: 0;
+  }
+  h1, h2, dd {
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+  }
+  h1 {
+    font-size: clamp(2rem, 5.2vw, 3.75rem);
+    letter-spacing: -0.06em;
+  }
+  em {
+    font-style: normal;
+    background: linear-gradient(transparent 75%, var(--highlight) 75% 92%, transparent 92%);
+  }
+  p, dt {
+    color: #506078;
+    line-height: 1.65;
+  }
+  .hero, .pilot {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+  .hero img {
+    width: 41%;
+    height: auto;
+  }
+  .hero p {
+    max-width: 56ch;
+    margin: 1.25rem 0 1.5rem;
+    font-size: 1.0625rem;
+  }
+  .button {
+    border-radius: 10px;
+  }
+  .audience {
+    background: var(--surface);
+    border: 1px solid #dae1e9;
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .audience p, dt {
+    font-size: 0.875rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 1.75rem 0 1.25rem;
+  }
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+  }
+  dl div + div {
+    border-left: 1px solid #dae1e9;
+    padding-left: 15%;
+  }
+  dd {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-variant-numeric: tabular-nums;
+  }
+  .bar {
+    flex: 1;
+    background: #e6ebf0;
+    height: 0.625rem;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+  .bar div {
+    height: 100%;
+    background: var(--highlight);
+    border-right: 2px solid var(--fg);
+  }
+  .audience .source {
+    font-size: 0.8125rem;
+    margin-top: 1rem;
+  }
+  .pilot {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 8%;
+  }
+  .pilot p {
+    margin-top: 0.875rem;
+  }
+  .pilot a {
+    display: inline-block;
+    margin-top: 1rem;
+    overflow-wrap: anywhere;
+  }
+  footer {
+    border-top: 1px solid #dae1e9;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 760px) {
+    .hero img {
+      display: none;
+    }
+    .hero p {
+      font-size: 1rem;
+    }
+    .heading, .breakdown {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .bar {
+      flex: none;
+    }
+    .pilot {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+  @media (max-width: 540px) {
+    header {
+      font-size: 0.8125rem;
+      gap: 0.5rem;
+      text-align: right;
+    }
+    .brand img {
+      width: 26px;
+      height: 26px;
+    }
+    dl {
+      display: block;
+      margin-block: 1rem;
+    }
+    dl div {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 0.5rem;
+    }
+    dl div + div {
+      border: 0;
+      border-top: 1px solid #dae1e9;
+      padding-left: 0;
+    }
+    dd {
+      font-size: 1.5rem;
+    }
   }
 </style>
