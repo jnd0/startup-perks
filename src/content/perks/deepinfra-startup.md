@@ -1,11 +1,10 @@
 ---
 company: DeepInfra
-title: DeepInfra startup program
-summary: AI inference credits for startups. DeepInfra provides fast inference on open-source models with flexible deployment options.
-perkType: credit
-amountDisplay: Inference credits
-creditValueUsd: 10000
-eligibility: Startups building AI applications requiring fast inference on open-source models.
+title: "DeepInfra DeepStart"
+summary: "The published estimate of 50 billion tokens uses DeepSeek V4 Flash pricing. Other models use the grant at different rates."
+perkType: "credit"
+amountDisplay: "One year of inference credits"
+eligibility: "Founded within two years, with $250,000 to $10 million raised, a working website and a company email."
 fundingStages:
   - Pre-seed
   - Seed
@@ -17,9 +16,16 @@ categories:
   - Developer Tools
 applyUrl: https://deepinfra.com/deepstart
 sourceUrl: https://deepinfra.com/deepstart
-lastVerified: 2026-02-14
+lastVerified: 2026-12-24
 verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-DeepInfra offers production-ready machine learning models with high-fidelity image generation and text generation capabilities. Startups get access to state-of-the-art open-source models with enterprise-grade infrastructure.
+**How to apply**
+
+Use your business address to apply for DeepStart and include your live site and funding amount. Generic email addresses are excluded.
+
+**Limits and costs**
+
+Credits expire a year after approval. Estimate your cost using the input and output prices of your selected model before scheduling larger workloads.

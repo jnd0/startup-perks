@@ -1,24 +1,22 @@
 ---
 company: SendGrid
-title: SendGrid startup email credits
-summary: SendGrid startup access is often available through partner ecosystems and cloud startup programs with messaging credits.
-perkType: credit
-amountDisplay: Email credits via partner programs (program-dependent)
-eligibility: Startups accepted into partner channels such as cloud startup programs.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Twilio SendGrid email trial"
+summary: "Test SendGrid email delivery before selecting a paid plan."
+perkType: "trial"
+amountDisplay: "Free trial without a credit card"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Marketing
   - Developer Tools
-applyUrl: https://sendgrid.com/en-us
-sourceUrl: https://sendgrid.com/en-us
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://www.twilio.com/en-us/sendgrid"
+sourceUrl: "https://www.twilio.com/en-us/sendgrid"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Direct startup offers may vary; many teams access credits through partner programs. Confirm current path before planning usage.
+Use Start for free on the SendGrid page. Confirm the sending quota, trial end date and sender verification requirements during signup.

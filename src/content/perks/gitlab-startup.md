@@ -1,16 +1,11 @@
 ---
 company: GitLab
-title: GitLab for Startups
-summary: 20 licenses of GitLab Ultimate free for one year. The platform to unify development, security, and operations.
-perkType: credit
-amountDisplay: 20 GitLab Ultimate licenses free for 1 year
-creditValueUsd: 21060
-eligibility: Early-stage startups building software products. Apply for startup program to receive benefits.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
-  - Series B
+title: "GitLab for Startups"
+summary: "The free year is for pre-seed and seed teams. Series A and B companies have a separate discount."
+perkType: "discount"
+amountDisplay: "Up to 20 Ultimate seats free for one year"
+eligibility: "New GitLab customers with up to $5 million in funding at pre-seed or seed, or up to $20 million at Series A or B."
+fundingStages: ["Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
@@ -18,9 +13,16 @@ categories:
   - DevOps
 applyUrl: https://about.gitlab.com/solutions/startups/
 sourceUrl: https://about.gitlab.com/solutions/startups/
-lastVerified: 2026-02-14
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-GitLab for Startups provides 20 licenses of GitLab Ultimate free for one year. Build your startup's future on GitLab, the platform designed to unify your development, security, and operations from day one. Includes AI-powered features via GitLab Duo.
+**How to apply**
+
+Choose the track matching your latest round. Seed-stage teams can use Ultimate on GitLab.com or self-manage it.
+
+**Limits and costs**
+
+Pre-seed and seed teams get 50% off any tier in year two. Series A and B teams get 50% off in year one and 25% in year two. Both tracks cover at most 20 users.

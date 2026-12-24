@@ -1,28 +1,33 @@
 ---
 company: OVHcloud
-title: OVHcloud Startup Program
-summary: €10,000-100,000 in cloud credits for startups. Global program since 2015 with 9000+ applications received.
-perkType: credit
-amountDisplay: €10,000-100,000 credits
-creditValueUsd: 15000
-currency: EUR
-eligibility: Early-stage startups building on cloud infrastructure. START level for pre-seed/seed, SCALE level for Series A.
+title: "OVHcloud US Startup Program"
+summary: "The US program offers START and SCALE packages with engineering time."
+perkType: "credit"
+amountDisplay: "Up to $120,000 in public cloud credits"
+currency: "USD"
+eligibility: "Selected pre-seed and seed startups for START, and qualifying scaleups for SCALE. Check US program availability before applying."
 fundingStages:
   - Pre-seed
   - Seed
   - Series A
   - Series B
-regions:
-  - Global
-  - Europe
+regions: ["United States"]
 categories:
   - Cloud
   - Infrastructure
 applyUrl: https://us.ovhcloud.com/startup-program/
 sourceUrl: https://us.ovhcloud.com/startup-program/
-lastVerified: 2026-02-14
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
+creditValueUsd: 120000
 ---
 
-OVHcloud Startup Program provides free public cloud credits, technical consultations, visibility, access to market and funding events, and mentoring. Over 2900 startups have been assisted since 2015.
+**How to apply**
+
+Choose the US program level matching your stage. Confirm that the services you intend to deploy are included in the award.
+
+**Limits and costs**
+
+START includes up to $12,000 and six hours with an engineer. SCALE includes up to $120,000 and 20 hours. Both last 12 months. Check local terms if you use another OVHcloud region.

@@ -19,9 +19,12 @@ categories:
   - Productivity
 applyUrl: https://retool.com/startups
 sourceUrl: https://retool.com/startups
-lastVerified: 2026-12-12
+lastVerified: 2026-12-24
 verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-The coupon cannot be combined with other sales discounts. Check the application instructions before upgrading.
+Choose a monthly Team or Business subscription and submit the startup application. Check the confirmation email and first invoice for the coupon. It cannot be combined with sales discounts or transferred between deployments.
+
+Year one is free up to $60,000. Year two has a 25% discount. For a plan that would otherwise cost $400 a month, the second-year rate would be $300 a month at unchanged prices.

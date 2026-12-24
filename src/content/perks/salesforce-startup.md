@@ -1,26 +1,23 @@
 ---
 company: Salesforce
-title: Salesforce for Startups
-summary: Enterprise CRM for startups. Build customer relationships with Salesforce's powerful CRM platform.
-perkType: discount
-amountDisplay: Startup pricing
-creditValueUsd: 5000
-eligibility: Early-stage startups needing CRM and customer management tools.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Salesforce small business CRM trial"
+summary: "Try Salesforce CRM with a small sales team before buying seats."
+perkType: "trial"
+amountDisplay: "30 days free"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - CRM
   - Sales
   - Marketing
-applyUrl: https://www.salesforce.com/startups/
-sourceUrl: https://www.salesforce.com/startups/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.salesforce.com/crm/startup-crm/"
+sourceUrl: "https://www.salesforce.com/crm/startup-crm/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Salesforce for Startups provides access to their powerful CRM platform at startup-friendly pricing. Build customer relationships, manage sales pipelines, and scale your business with enterprise-grade CRM tools.
+Follow the trial link from the startup CRM page. Check the per-user price of the edition you test and count the seats you need before subscribing.

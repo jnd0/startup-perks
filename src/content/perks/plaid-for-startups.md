@@ -1,25 +1,21 @@
 ---
 company: Plaid
-title: Plaid for Startups API credits and fee support
-summary: Plaid startup programs can provide API credits and pricing support for eligible fintech product teams.
-perkType: mixed
-amountDisplay: API credits and reduced fees (program-dependent)
-eligibility: Early-stage startups that qualify via direct or partner startup channels.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
-regions:
-  - United States
-  - Global
+title: "Plaid live data trial"
+summary: "Make API calls against live data before selecting a production plan."
+perkType: "trial"
+amountDisplay: "Free trial in the US and Canada"
+eligibility: "Developers applying for trial access in the United States or Canada."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
+regions: ["United States", "Canada"]
 categories:
   - Fintech
   - Developer Tools
-applyUrl: https://plaid.com/
-sourceUrl: https://plaid.com/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://plaid.com/pricing/"
+sourceUrl: "https://plaid.com/pricing/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Pricing support and credits can vary by product and geography. Confirm current startup program details with Plaid.
+Request trial access from the pricing page. Review product-specific charges before enabling production traffic.

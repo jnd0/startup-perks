@@ -1,24 +1,21 @@
 ---
 company: Phrase
-title: Phrase for Startups
-summary: Enterprise localization platform for startups. Scale localization without seat limits or vendor lock-in.
-perkType: discount
-amountDisplay: Startup pricing
-creditValueUsd: 2000
-eligibility: Early-stage startups scaling globally.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Phrase Localization Platform trial"
+summary: "Test Phrase translation workflows before choosing a subscription."
+perkType: "trial"
+amountDisplay: "14 days free"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Localization
-applyUrl: https://phrase.com/pricing/
-sourceUrl: https://phrase.com/pricing/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://phrase.com/pricing/"
+sourceUrl: "https://phrase.com/pricing/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Phrase provides a flexible localization platform with product capacities that scale with your team. All pricing plans come with a 14-day free trial. Perfect for startups expanding to international markets.
+Select a trial from the pricing page. Compare the included translation capacity for your products before subscribing.

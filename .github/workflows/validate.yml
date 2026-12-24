@@ -26,6 +26,18 @@ jobs:
       - name: Build project
         run: bun run check
 
+      - name: Test directory and outbound links
+        run: bun test
+
+      - name: Collect active listings for link checks
+        run: |
+          mkdir -p active-perks
+          for file in src/content/perks/*.md; do
+            if ! grep -Eq '^isActive:[[:space:]]*false[[:space:]]*$' "$file"; then
+              cp "$file" active-perks/
+            fi
+          done
+
       - name: Validate links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -37,6 +49,6 @@ jobs:
             --accept 200,206,301,302,403,429
             ./README.md
             ./CONTRIBUTING.md
-            ./src/content/perks
+            ./active-perks
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

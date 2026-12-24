@@ -16,9 +16,9 @@ categories:
   - Productivity
 applyUrl: https://slack.com/
 sourceUrl: https://slack.com/
-lastVerified: 2026-02-06
+lastVerified: 2026-12-24
 verified: false
-isActive: true
+isActive: false
 ---
 
 Benefit levels and durations vary by program source. Confirm current Slack startup terms before signup.

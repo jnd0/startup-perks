@@ -18,9 +18,12 @@ categories:
   - Developer Tools
 applyUrl: https://vercel.com/startups
 sourceUrl: https://vercel.com/startups
-lastVerified: 2026-12-12
+lastVerified: 2026-12-24
 verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-The maximum Flexible Commitment Amount is $30,000. Confirm the included services and terms with Vercel before budgeting.
+Apply through Vercel for Startups. Ask which Enterprise services count toward the flexible commitment and what your usage will cost beyond it.
+
+Up to half of the commitment can go toward AI Gateway. With the full $30,000 award, that limits AI Gateway coverage to $15,000. Confirm the term and renewal price before migrating a production workload.

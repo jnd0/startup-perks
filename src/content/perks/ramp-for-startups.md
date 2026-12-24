@@ -1,10 +1,10 @@
 ---
 company: Ramp
-title: Ramp for Startups rewards and partner discounts
-summary: Ramp startup programs can include account rewards and ecosystem discounts across software vendors.
+title: "Ramp partner perks"
+summary: "Access individual software offers through a qualifying Ramp account."
 perkType: mixed
-amountDisplay: Credits and SaaS discounts via partner network
-eligibility: Eligible startups opening qualifying Ramp accounts and meeting program requirements.
+amountDisplay: "Partner credits and discounts"
+eligibility: "Approved Ramp customers who also meet the requirements of each partner."
 fundingStages:
   - Pre-seed
   - Seed
@@ -16,10 +16,11 @@ categories:
   - Fintech
   - Payments
 applyUrl: https://ramp.com/startups
-sourceUrl: https://ramp.com/startups
-lastVerified: 2026-02-06
-verified: false
+sourceUrl: "https://ramp.com/startups"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Offer composition can change by campaign and account profile. Confirm current startup benefits directly with Ramp.
+Sign in to Ramp and open the partner catalog. Check the individual provider’s customer restrictions and redemption deadline before signing up. The combined catalog value is not a cash balance.

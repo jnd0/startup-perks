@@ -20,13 +20,18 @@ categories:
   - AI
 applyUrl: https://cloud.google.com/startup
 sourceUrl: https://cloud.google.com/startup
-lastVerified: 2026-12-12
+lastVerified: 2026-12-24
 verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-- **Start** offers up to $2,000 for eligible early teams.
-- **Scale** offers up to $200,000 for funded startups.
-- **Scale AI** offers up to $350,000 over two years for qualifying AI startups.
+**How to apply**
 
-Check the program rules for previous credit usage, eligible services and second-year cost sharing.
+Choose Start for an early MVP, or submit evidence of your funding round for Scale or Scale AI. Check the prior credit limits before applying. Start provides up to $2,000.
+
+**Two-year coverage**
+
+Scale covers eligible usage up to $100,000 in year one. Scale AI raises the first-year cap to $250,000. Both tiers cover only 20% of eligible spending in year two, up to another $100,000.
+
+For example, on a $10,000 eligible bill in year two, credits cover $2,000 and you pay $8,000 while you have credit remaining. Third-party models are billed separately.

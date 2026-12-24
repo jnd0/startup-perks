@@ -1,11 +1,11 @@
 ---
 company: Mux
-title: Mux for Startups
-summary: $500 in free video credits. Build video into your app in minutes, not months.
-perkType: credit
-amountDisplay: $500 credits (more via accelerators)
+title: "Mux for Startups"
+summary: "Eligible startups can use video credits to test playback and streaming."
+perkType: "credit"
+amountDisplay: "$500 in video credits"
 creditValueUsd: 500
-eligibility: Early-stage startups building video applications.
+eligibility: "Startups building video features, subject to Mux approval. Investor relationships can affect the award."
 fundingStages:
   - Pre-seed
   - Seed
@@ -17,9 +17,16 @@ categories:
   - Media
 applyUrl: https://mux.com/startups
 sourceUrl: https://mux.com/startups
-lastVerified: 2026-02-14
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Mux is video infrastructure that enables developers to build on-demand and live video into any site or app. Startups get $500 in credits to start, with more available through Y Combinator, Andreessen Horowitz, Techstars and other leading VCs.
+**How to apply**
+
+Use the startup application and identify your investors to check for additional benefits.
+
+**Limits and costs**
+
+Estimate storage and delivery costs before launch. Only budget for the additional investor allocation if Mux confirms it.

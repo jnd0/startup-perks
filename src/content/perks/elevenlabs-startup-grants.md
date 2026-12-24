@@ -1,24 +1,28 @@
 ---
 company: ElevenLabs
-title: ElevenLabs startup grants and credits
-summary: ElevenLabs provides startup-focused access programs that may include trial periods, credits, or grants for voice AI use cases.
-perkType: trial
-amountDisplay: Up to 3 months free (program-dependent)
-eligibility: Early-stage startups building products that can demonstrate fit for voice or AI platform usage.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "ElevenLabs Startup Grants"
+summary: "Build a voice product with a shared pool of ElevenLabs credits for the year."
+perkType: "credit"
+amountDisplay: "33 million credits free for 12 months"
+eligibility: "Product startups with fewer than 25 employees and a monetization plan. Agencies, consultancies and existing Enterprise customers are excluded."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A"]
 regions:
   - Global
 categories:
   - AI
   - Developer Tools
-applyUrl: https://elevenlabs.io/
-sourceUrl: https://elevenlabs.io/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://elevenlabs.io/startup-grants"
+sourceUrl: "https://elevenlabs.io/grants-application"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Offer structure can change and may be partner-specific. Verify exact grant terms on official channels.
+**How to apply**
+
+Use your business email. Describe how your product uses voice AI and how it will earn revenue. Submit one grant application per company. Existing self-service customers can apply. One-off campaigns and products aimed at people aged 18 or younger are excluded.
+
+**Limits and costs**
+
+The 33 million credits cover the whole grant period. They do not reset monthly. Unused credits expire and the account returns to Free by default. Choose a paid plan if you need more capacity.

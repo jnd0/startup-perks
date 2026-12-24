@@ -1,24 +1,21 @@
 ---
 company: Warp
-title: Warp for Startups
-summary: AI-powered terminal for startups. Build faster with the terminal built for the AI era.
-perkType: discount
-amountDisplay: Startup pricing
-creditValueUsd: 1200
-eligibility: Early-stage startups needing modern terminal experience.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Warp Start plan"
+summary: "The Start plan charges for usage from the first request. No inference credits are included."
+perkType: "discount"
+amountDisplay: "No base fee for up to 10 seats"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Developer Tools
-applyUrl: https://warp.dev/pricing
-sourceUrl: https://warp.dev/pricing
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.warp.dev/pricing"
+sourceUrl: "https://www.warp.dev/pricing"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Warp is the AI-powered terminal that helps developers build faster. Features include AI command generation, reusable workflows, and seamless team collaboration.
+Select Start and review compute and inference charges. A zero monthly platform fee does not mean running agents is free.

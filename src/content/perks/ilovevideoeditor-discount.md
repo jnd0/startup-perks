@@ -14,10 +14,10 @@ categories:
   - "Marketing"
 applyUrl: "https://ilovevideoeditor.com/pricing"
 sourceUrl: "https://ilovevideoeditor.com/pricing"
-lastVerified: 2026-07-13
+lastVerified: 2026-12-24
 expiresAt: 2027-07-31
 verified: false
-isActive: true
+isActive: false
 ---
 
 Added via ledger submit form.

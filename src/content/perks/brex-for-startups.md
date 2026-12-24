@@ -1,10 +1,10 @@
 ---
 company: Brex
-title: Brex for Startups partner rewards and perks
-summary: Brex for Startups offers startup financial tooling with access to partner rewards, discounts, and ecosystem perks.
+title: "Brex partner perks"
+summary: "Access individual software offers through a qualifying Brex account."
 perkType: mixed
-amountDisplay: Cash rewards, credits, and partner perks (program-dependent)
-eligibility: Eligible startups opening qualifying Brex accounts and meeting onboarding criteria.
+amountDisplay: "Partner credits and discounts"
+eligibility: "Approved Brex customers who also meet the requirements of each partner."
 fundingStages:
   - Pre-seed
   - Seed
@@ -16,10 +16,11 @@ categories:
   - Fintech
   - Payments
 applyUrl: https://www.brex.com/solutions/startups
-sourceUrl: https://www.brex.com/solutions/startups
-lastVerified: 2026-02-06
-verified: false
+sourceUrl: "https://www.brex.com/solutions/startups"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Perks vary by account type, geography, and partner campaigns. Confirm active reward details before relying on specific amounts.
+Sign in to Brex and open the partner catalog. Check the individual provider’s customer restrictions and redemption deadline before signing up. The combined catalog value is not a cash balance.

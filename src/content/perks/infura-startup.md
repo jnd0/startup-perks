@@ -1,25 +1,22 @@
 ---
 company: Infura
-title: Infura for Startups
-summary: Ethereum and IPFS API credits for Web3 developers. Build decentralized applications fast.
-perkType: credit
-amountDisplay: Credits vary
-creditValueUsd: 10000
-eligibility: Web3 startups building on Ethereum, Polygon, or IPFS.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Infura Core"
+summary: "Connect to blockchain networks with one API key and a 500-credit-per-second throughput limit."
+perkType: "free"
+amountDisplay: "3 million API credits per day free"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Web3
   - Blockchain
-applyUrl: https://infura.io
-sourceUrl: https://infura.io
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.infura.io/pricing"
+sourceUrl: "https://www.infura.io/pricing"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Infura provides reliable API endpoints for Ethereum, Polygon, Arbitrum, Optimism, and IPFS. Startups get scalable infrastructure to build decentralized applications without managing blockchain nodes.
+Choose Core and check the credit cost of the methods you need. A single call can use several credits. Set dashboard alerts to avoid unexpected rate limits.

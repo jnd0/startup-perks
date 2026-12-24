@@ -1,15 +1,11 @@
 ---
 company: Alchemy
-title: Alchemy for Startups
-summary: Build blockchain applications on the most powerful platform. Credits for Web3 development.
-perkType: credit
-amountDisplay: Credits vary
-creditValueUsd: 20000
-eligibility: Early-stage Web3 startups building blockchain applications.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Alchemy Startup Program"
+summary: "Approved teams receive Alchemy credits and can access a separate AWS offer."
+perkType: "credit"
+amountDisplay: "Alchemy usage credits and partner benefits"
+eligibility: "Teams building onchain products, including bootstrapped projects. Existing partner-affiliated customers can request review."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A"]
 regions:
   - Global
 categories:
@@ -17,9 +13,16 @@ categories:
   - Blockchain
 applyUrl: https://www.alchemy.com/startup-program
 sourceUrl: https://www.alchemy.com/startup-program
-lastVerified: 2026-02-14
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Alchemy provides the infrastructure powering the world's top blockchain applications. Startups get access to powerful development tools, reliable node infrastructure, and API credits to build the next generation of Web3 apps.
+**How to apply**
+
+Submit your project and funding details. Alchemy follows up to discuss the application.
+
+**Limits and costs**
+
+The Alchemy grant offsets future invoices. Confirm its size before budgeting. The separate $5,000 AWS benefit cannot pay your Alchemy bill.

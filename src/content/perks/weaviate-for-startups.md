@@ -1,10 +1,10 @@
 ---
 company: Weaviate
-title: Weaviate for Startups vector search credits
-summary: Weaviate startup programs can include cloud credits and onboarding support for vector search applications.
-perkType: credit
-amountDisplay: Cloud credits (program-dependent)
-eligibility: Early-stage startups building AI/search products and meeting startup program criteria.
+title: "Weaviate startup partner discount"
+summary: "Redeem a startup deal from a participating investor, accelerator or program."
+perkType: "discount"
+amountDisplay: "Partner discount on Weaviate"
+eligibility: "Startups with a qualifying partner deal and a Weaviate Console account."
 fundingStages:
   - Pre-seed
   - Seed
@@ -14,11 +14,18 @@ regions:
 categories:
   - AI
   - Search
-applyUrl: https://weaviate.io/
-sourceUrl: https://weaviate.io/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://weaviate.io/startup-deal"
+sourceUrl: "https://weaviate.io/startup-deal"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Credits and usage limits can vary by program and region. Verify current startup terms on official Weaviate channels.
+**How to apply**
+
+Sign in to the Console and submit the company name, account email and partner. Explain any difference between your account and accelerator email.
+
+**Limits and costs**
+
+The redemption form does not promise a fixed credit amount. Check the rate and duration with the referring partner.

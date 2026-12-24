@@ -15,10 +15,10 @@ categories:
   - Design
   - Marketing
 applyUrl: https://webflow.com/
-sourceUrl: https://webflow.com/
-lastVerified: 2026-02-06
+sourceUrl: "https://help.webflow.com/hc/en-us/articles/33961217659923-How-to-redeem-your-Webflow-for-startups-discount"
+lastVerified: 2026-12-24
 verified: false
-isActive: true
+isActive: false
 ---
 
 Offer structure may vary by startup partner and region. Confirm current program details before applying.

@@ -218,3 +218,33 @@ rebuild. Unset it and rebuild when the campaign ends. A separate sponsored link
 uses the provider's HTTPS application URL with UTM parameters. The provider
 measures attribution. This does not change rankings or verification.
 Provider marks come from the Iconify Logos collection and belong to their owners.
+
+## Browsing and offer updates
+
+The static browse index at `/perks/` links to category and startup stage pages.
+The homepage search matches every word across the offer fields and recognizes
+aliases such as GCP and hosting. Older filter URLs still accept names such as
+Payroll and Bootstrap. The group definitions live in `src/catalog.ts`.
+Both value sorts put offers without a displayed USD ranking last.
+
+RSS readers can follow `/updates.xml`. Set `changedAt` on new listings and
+when the offer materially changes. A routine review only changes
+`lastVerified`. Archived entries are omitted. To offer email subscriptions,
+connect the RSS URL to your newsletter service and set `PUBLIC_NEWSLETTER_URL`
+to its hosted HTTPS signup page at build time. The link stays hidden when unset.
+The directory itself does not store email addresses or send mail.
+
+Run `bun test` and `bun run check` before publishing. The link check covers
+active listings, while the build still validates archived frontmatter.
+
+## Cloudflare routing
+
+The main Worker uses the generated 404 page for missing assets and handles
+`/go/` and `/admin/` before static routing. The optional www redirect is
+isolated so the main domain can keep serving static assets directly.
+After confirming that the startup-perks.com zone is in the target account
+and www is unused, deploy the separate Worker with
+`bunx wrangler deploy --config workers/www/wrangler.jsonc`.
+Its custom domain provisions DNS and TLS for www.startup-perks.com.
+Check that a request to www returns a 301 to the same path and query on
+startup-perks.com. The main Worker deployment alone does not publish www.

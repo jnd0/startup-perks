@@ -1,11 +1,10 @@
 ---
 company: Vanta
-title: Vanta for Startups
-summary: Automated security compliance for startups. The fastest path to SOC 2, ISO 27001, and other certifications.
-perkType: discount
-amountDisplay: Startup pricing available
-creditValueUsd: 2000
-eligibility: Early-stage startups pursuing security compliance certifications.
+title: "Vanta for Startups"
+summary: "Test Vanta with real compliance work and request startup pricing."
+perkType: "trial"
+amountDisplay: "Typically 5–7 days free"
+eligibility: "Early-stage companies requesting a trial through the startup team."
 fundingStages:
   - Pre-seed
   - Seed
@@ -17,9 +16,16 @@ categories:
   - Compliance
 applyUrl: https://www.vanta.com/solutions/startup
 sourceUrl: https://www.vanta.com/solutions/startup
-lastVerified: 2026-02-14
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Vanta automates evidence collection for security compliance. Startups can achieve SOC 2, ISO 27001, HIPAA, and more with automated monitoring and streamlined audits.
+**How to apply**
+
+Request a demo and confirm the trial dates before connecting your systems.
+
+**Limits and costs**
+
+Work carries over if you subscribe. Request a quote for your frameworks and headcount before committing.

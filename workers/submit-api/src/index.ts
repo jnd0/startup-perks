@@ -7,7 +7,7 @@ interface Env {
 
 interface SubmissionPayload {
   company: string;
-  perkType: "credit" | "discount" | "trial" | "mixed";
+  perkType: "credit" | "discount" | "trial" | "free" | "mixed";
   amountDisplay: string;
   eligibility: string;
   categories: string[];
@@ -16,7 +16,7 @@ interface SubmissionPayload {
   website?: string;
 }
 
-const allowedPerkTypes = new Set(["credit", "discount", "trial", "mixed"]);
+const allowedPerkTypes = new Set(["credit", "discount", "trial", "free", "mixed"]);
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -211,11 +211,11 @@ function buildMarkdown(submission: SubmissionPayload): string {
   const today = new Date().toISOString().slice(0, 10);
   const category = submission.categories[0] || "Other";
   const stage = submission.fundingStages[0] || "Seed";
-  const summary = `Official startup program for ${submission.company}.`;
+  const summary = `${submission.company} offers ${submission.amountDisplay}. Check the eligibility requirements before applying.`;
 
   return `---
 company: ${yamlString(submission.company)}
-title: ${yamlString(`${submission.amountDisplay} in ${submission.company} Credits`)}
+title: ${yamlString(`${submission.company} startup offer (${submission.amountDisplay})`)}
 summary: ${yamlString(summary)}
 perkType: ${yamlString(submission.perkType)}
 amountDisplay: ${yamlString(submission.amountDisplay)}
@@ -230,11 +230,12 @@ categories:
 applyUrl: ${yamlString(submission.url)}
 sourceUrl: ${yamlString(submission.url)}
 lastVerified: ${today}
+changedAt: ${today}
 verified: false
 isActive: true
 ---
 
-Added via automated submit API.
+Check the official program page for application steps, limits and renewal terms.
 `;
 }
 

@@ -1,10 +1,10 @@
 ---
 company: Pinecone
-title: Pinecone for Startups vector database credits
-summary: Pinecone startup initiatives can include credits and onboarding support for vector database workloads.
-perkType: credit
-amountDisplay: Vector database credits (program-dependent)
-eligibility: Early-stage startups via startup ecosystem partners or direct startup tracks.
+title: "Pinecone for Startups"
+summary: "Accepted teams also receive usage credits and discounts for vector search."
+perkType: "mixed"
+amountDisplay: "Standard access and Pro Support free"
+eligibility: "Companies with fewer than 100 employees at Series A or earlier."
 fundingStages:
   - Pre-seed
   - Seed
@@ -14,11 +14,18 @@ regions:
 categories:
   - AI
   - Database
-applyUrl: https://www.pinecone.io/
-sourceUrl: https://www.pinecone.io/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://www.pinecone.io/startup-program/"
+sourceUrl: "https://www.pinecone.io/startup-program/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Credits and limits vary by program and region. Verify current startup package terms with Pinecone.
+**How to apply**
+
+Use Join the Program and submit your headcount and funding stage. Ask which cloud region and deployment you should use.
+
+**Limits and costs**
+
+Free plan access and usage credits are separate benefits. Confirm the credit balance, end date and metered database costs before migrating production workloads.

@@ -1,0 +1,54 @@
+---
+import SubmitPerkModal from "./SubmitPerkModal.astro";
+import { outboundUrl } from "../../shared/outbound-url.mjs";
+
+const signup = import.meta.env.PUBLIC_NEWSLETTER_URL;
+---
+<header class="mast">
+  <a href="/" class="brand">
+    <img src="/favicon.svg" width="34" height="34" alt="" />
+    Startup<span>Perks</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/perks/">Browse</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/advertise/">Advertise</a>
+    {signup && <a href={outboundUrl(signup)}>Email updates</a>}
+  </nav>
+  <button id="openSubmitModalBtn" class="button button-primary">
+    <span aria-hidden="true">＋</span> Submit perk
+  </button>
+</header>
+<SubmitPerkModal
+  repositoryUrl={import.meta.env.PUBLIC_REPO_URL ?? "https://github.com/jnd0/startup-perks"}
+  baseBranch={import.meta.env.PUBLIC_REPO_BRANCH ?? "main"}
+  submissionApiUrl={import.meta.env.PUBLIC_SUBMISSION_API_URL ?? ""}
+/>
+<style>
+  .mast, nav, .brand {
+    display: flex;
+    align-items: center;
+  }
+  .mast {
+    min-height: 84px;
+    gap: 12px 28px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-bottom: 1px solid #e0e5e9;
+  }
+  .brand { font-size: 25px; letter-spacing: -0.06em; font-weight: 800; }
+  .brand img { margin-right: 10px; }
+  .brand span { font-weight: 400; color: #667588; }
+  nav { margin-left: auto; gap: 24px; font-size: 14px; font-weight: 700; }
+  nav a:hover { text-decoration: underline; }
+  button { padding: 9px 18px; gap: 6px; border-radius: 10px; }
+  button span { font-size: 18px; }
+  @media (max-width: 760px) {
+    .mast { padding: 12px 0 6px; gap: 4px; }
+    nav { order: 1; width: 100%; gap: 16px; font-size: 13px; flex-wrap: wrap; }
+    nav a { padding: 6px 0; }
+    .brand { font-size: 20px; }
+    .brand img { width: 27px; height: 27px; margin-right: 6px; }
+    button { padding: 7px 10px; font-size: 12px; }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { collections } from "../../collections";
+const groups = await collections();
+---
+<BaseLayout title="Startup perks by category and funding stage | StartupPerks"
+  description="Find startup programs by the tools you need or the stage you’ve reached. Compare credits, free trials and discounts.">
+  <main class="page-shell">
+    <SiteHeader />
+    <h1>Browse startup perks</h1>
+    <a href="/">← Search all perks</a>
+    {(["category", "stage"] as const).map(type => (
+      <section id={type}>
+        <h2>{type === "category" ? "By category" : "By startup stage"}</h2>
+        <ul>
+          {groups.filter(g => g.type === type).map(group => (
+            <li><a href={group.path}>{group.name} <span>{group.entries.length}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <a href="/updates.xml">New and changed perks (RSS)</a>
+  </main>
+</BaseLayout>
+<style>
+  main { padding-bottom: 4rem; }
+  h1 { margin: 2.5rem 0 .5rem; letter-spacing: -.05em; font-size: clamp(2rem, 5vw, 3.5rem); }
+  h2 { margin: 2rem 0 .5rem; font-size: 1.25rem; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 0 2rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+  li a { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #dce2e7; font-weight: 700; }
+  span { font-weight: 500; color: var(--muted); }
+  main > a, li a:hover { text-decoration: underline; text-underline-offset: .2em; }
+</style>

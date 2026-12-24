@@ -16,9 +16,9 @@ categories:
   - Marketing
 applyUrl: https://www.canva.com/
 sourceUrl: https://www.canva.com/
-lastVerified: 2026-02-06
+lastVerified: 2026-12-24
 verified: false
-isActive: true
+isActive: false
 ---
 
 Program details can differ by partner and geography. Confirm current Canva startup plan terms before enrollment.

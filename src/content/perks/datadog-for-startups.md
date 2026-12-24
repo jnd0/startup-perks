@@ -19,9 +19,12 @@ categories:
   - DevOps
 applyUrl: https://www.datadoghq.com/partner/datadog-for-startups/
 sourceUrl: https://www.datadoghq.com/partner/datadog-for-startups/
-lastVerified: 2026-12-12
+lastVerified: 2026-12-24
 verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Ask your accelerator or investor for a referral. Confirm credit activation within 30 days of acceptance.
+Get a partner referral before setting up a paid account. Choose the region where you want monitoring data processed, then confirm activation within 30 days of acceptance.
+
+The grant covers up to a year of usage. Three months of inactivity can trigger a warning with 30 days to begin using Datadog. Monitor log ingestion and host counts to estimate your ongoing bill before the credits run out.

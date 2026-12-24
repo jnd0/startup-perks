@@ -17,9 +17,9 @@ categories:
   - Climate
 applyUrl: https://stripe.com/climate
 sourceUrl: https://stripe.com/climate
-lastVerified: 2026-02-06
+lastVerified: 2026-12-24
 verified: false
-isActive: true
+isActive: false
 ---
 
 Discount mechanics and incentive terms are program-specific. Confirm current eligibility and fee impact before enrollment.

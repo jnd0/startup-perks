@@ -14,7 +14,7 @@ If the site is configured with `PUBLIC_SUBMISSION_API_URL`, the same form can cr
 4. Run `bun run check`.
 5. Open a pull request.
 
-## Required frontmatter template
+## Example frontmatter
 
 ```md
 ---
@@ -37,6 +37,7 @@ categories:
 applyUrl: https://example.com/startups
 sourceUrl: https://example.com/startups
 lastVerified: 2026-02-05
+changedAt: 2026-02-05
 verified: false
 isActive: true
 ---
@@ -46,7 +47,11 @@ Add caveats here, such as partner-only tracks, deadlines, or limited regions.
 
 ## Quality bar
 
-- Use official links whenever possible.
+- Link directly to the application and the provider’s terms. Explain how to apply, any limits, what costs extra and what happens at renewal.
+- Use `credit`, `discount`, `trial`, `free` (ongoing free plan) or `mixed` for `perkType`.
+- Only include `creditValueUsd` for a stated USD benefit shown in `amountDisplay`. Omit it for non-USD offers, estimated conversions and variable grants.
+- Choose categories and stages from `src/catalog.ts`. Specific topics such as Database are searchable and grouped under a broader category. Use Bootstrapped for self-funded teams.
+- Set `changedAt` on publication and material changes for the RSS feed. Leave it alone for routine reviews. Only set `verified: true` after confirming the terms with the provider.
 - Keep language factual, concise, and non-promotional.
 - Do not copy marketing text directly.
 - If a perk is no longer active, set `isActive: false` instead of deleting history.

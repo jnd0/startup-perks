@@ -4,7 +4,6 @@ title: CrowdStrike Startup Program
 summary: Enterprise-grade endpoint security for startups. Protect your endpoints from cyber threats.
 perkType: credit
 amountDisplay: Startup credits
-creditValueUsd: 10000
 eligibility: Early-stage startups needing cybersecurity protection.
 fundingStages:
   - Pre-seed
@@ -16,9 +15,9 @@ categories:
   - Security
 applyUrl: https://www.crowdstrike.com
 sourceUrl: https://www.crowdstrike.com
-lastVerified: 2026-02-14
+lastVerified: 2026-12-24
 verified: false
-isActive: true
+isActive: false
 ---
 
 CrowdStrike provides startup-friendly access to their enterprise-grade endpoint security platform. Get protection for your endpoints, cloud workloads, and identity with the same technology used by Fortune 500 companies.

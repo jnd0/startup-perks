@@ -1,0 +1,9 @@
+{
+  "name": "startup-perks-www",
+  "main": "./index.ts",
+  "compatibility_date": "2026-02-06",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "www.startup-perks.com", "custom_domain": true }
+  ]
+}

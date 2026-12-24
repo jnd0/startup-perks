@@ -1,25 +1,22 @@
 ---
 company: Brevo
-title: Brevo for Startups
-summary: Free plan for startups. All-in-one marketing platform for email, SMS, and more.
-perkType: trial
-amountDisplay: Free forever plan
-creditValueUsd: 1000
-eligibility: Early-stage startups needing marketing automation.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Brevo Free email plan"
+summary: "Start sending marketing emails once Brevo approves the account."
+perkType: "free"
+amountDisplay: "300 emails per day"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Marketing
   - Email
-applyUrl: https://www.brevo.com/
-sourceUrl: https://www.brevo.com/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.brevo.com/pricing/"
+sourceUrl: "https://www.brevo.com/pricing/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Brevo offers a free plan with up to 2,500 subscribers and 15,000 emails per month. Get unlimited automation, customizable templates, and a drag-and-drop email builder. Perfect for startups building their marketing foundation.
+Create a free account and upload your contacts. After sending approval, split larger campaigns across days or choose a paid plan.

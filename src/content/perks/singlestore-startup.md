@@ -1,25 +1,23 @@
 ---
 company: SingleStore
-title: SingleStore for Startups
-summary: High-performance distributed SQL database for modern applications. Build faster with real-time analytics.
-perkType: credit
-amountDisplay: Credits vary
-creditValueUsd: 10000
-eligibility: Startups building applications requiring real-time analytics and high-performance database.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "SingleStore managed database trial"
+summary: "Test a managed SingleStore database before paying hourly rates."
+perkType: "trial"
+amountDisplay: "$500 in trial credits"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Database
   - Analytics
-applyUrl: https://www.singlestore.com/pricing/
-sourceUrl: https://www.singlestore.com/pricing/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.singlestore.com/pricing/"
+sourceUrl: "https://www.singlestore.com/pricing/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
+creditValueUsd: 500
 ---
 
-SingleStore provides a high-performance distributed SQL database that combines transactions and analytics in one engine. Perfect for startups building real-time applications, AI/ML pipelines, or streaming data workloads.
+Choose the trial on the managed pricing page. Check the hourly price and storage costs of the selected configuration before provisioning it.

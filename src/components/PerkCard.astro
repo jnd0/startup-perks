@@ -16,6 +16,8 @@ const searchable = [
   data.amountDisplay,
   data.summary,
   data.eligibility,
+  data.perkType,
+  ...data.topics,
   ...data.categories,
   ...data.fundingStages,
 ]
@@ -30,7 +32,7 @@ const searchable = [
   data-categories={data.categories.join("|").toLowerCase()}
   data-stages={data.fundingStages.join("|").toLowerCase()}
   data-verified={String(recentlyVerified(data))}
-  data-credit={String(data.creditValueUsd ?? 0)}
+  data-credit={data.creditValueUsd}
   data-company={data.company.toLowerCase()}
   data-last-verified={String(data.lastVerified.getTime())}
 >

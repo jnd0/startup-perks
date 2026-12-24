@@ -4,7 +4,8 @@ import type { CollectionEntry } from "astro:content";
 import {recentlyVerified} from "../../verification";
 import ProviderMark from "../../components/ProviderMark.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SubmitPerkModal from "../../components/SubmitPerkModal.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { browsePath } from "../../catalog";
 import { outboundUrl } from "../../../shared/outbound-url.mjs";
 import { REDIRECTS } from "../../../functions/go/_map";
 
@@ -33,8 +34,6 @@ const relatedPerks = allPerks
   .slice(0, 3);
 
 const repositoryUrl = import.meta.env.PUBLIC_REPO_URL ?? "https://github.com/jnd0/startup-perks";
-const repositoryBranch = import.meta.env.PUBLIC_REPO_BRANCH ?? "main";
-const submissionApiUrl = import.meta.env.PUBLIC_SUBMISSION_API_URL ?? "";
 const siteUrl = Astro.site ?? new URL("https://startup-perks.com");
 const rootUrl = new URL("/", siteUrl).toString();
 const canonicalUrl = new URL(`/perks/${perk.id}/`, siteUrl).toString();
@@ -45,9 +44,9 @@ const truncateText = (value: string, maxLength: number) => {
   return `${trimmed}.`;
 };
 
-const pageTitle = `${data.company} Startup Credits and Perks | StartupPerks`;
+const pageTitle = `${data.isActive ? data.title : data.company + " (archived)"} | StartupPerks`;
 const rawDescription = !data.isActive ? "Archived listing. Check the provider for current terms." : normalizeSpaces(
-  `${data.company} startup perk offers ${data.amountDisplay}. Eligibility: ${data.eligibility}. Includes source links and category details.`
+  `${data.company} offers ${data.amountDisplay}. ${data.eligibility}`
 );
 const pageDescription = truncateText(rawDescription, 160);
 const noindex = !data.isActive;
@@ -147,6 +146,7 @@ const structuredData = {
   structuredData={data.isActive ? structuredData : undefined}
 >
   <main class="page-shell">
+    <SiteHeader />
     <nav class="back-nav">
       <a href="/" class="back-link">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -158,12 +158,13 @@ const structuredData = {
       <header class="detail-header">
         <div class="header-main">
           <div class="brand-row">
-            <ProviderMark slug={perk.id} company={data.company}/><span class="co-name">{data.company}</span>
-            {recentlyVerified(data) && <span class="verified-pill">Verified</span>}
+            <ProviderMark slug={perk.id} company={data.company}/>
+            <h1 class="title">{data.isActive ? data.title : data.company + " (archived)"}</h1>
           </div>
-          <h1 class="title">
-            {data.isActive ? data.amountDisplay : "Offer unavailable"}
-          </h1>
+          <div class="amount-row">
+            <strong>{data.isActive ? data.amountDisplay : "Offer unavailable"}</strong>
+            {data.isActive && recentlyVerified(data) && <span class="verified-pill" aria-label="Recently verified" title="Checked against the provider within 90 days">✓</span>}
+          </div>
           <p class="summary-lead">{data.isActive ? data.summary : "This offer is closed or could not be confirmed. See the provider for current terms."}</p>
         </div>
         
@@ -178,7 +179,7 @@ const structuredData = {
       <div class="grid-layout">
         <div class="main-column">
           <section class="info-section">
-            <h2>The Perk</h2>
+            <h2 class="sr-only">Offer details</h2>
             <div class="prose">
               {data.isActive ? <Content /> : <p>Archived listing</p>}
             </div>
@@ -212,7 +213,7 @@ const structuredData = {
               </div>
               <div class="meta-item">
                 <dt>Category</dt>
-                <dd>{data.categories.join(", ")}</dd>
+                <dd>{data.isActive ? data.categories.map(category => <a class="topic" href={browsePath("category", category)}>{category}</a>) : data.categories.join(", ")}</dd>
               </div>
               <div class="meta-item">
                 <dt>Status</dt>
@@ -220,12 +221,12 @@ const structuredData = {
                   {data.isActive ? "Active" : "Inactive"}
                 </dd>
               </div>
-              <div class="meta-item">
+              {data.isActive && <div class="meta-item">
                 <dt>Source</dt>
                 <dd>
                   <a href={outboundUrl(data.sourceUrl)} target="_blank" rel="noopener noreferrer">Official source</a>
                 </dd>
-              </div>
+              </div>}
             </dl>
           </section>
 
@@ -244,7 +245,6 @@ const structuredData = {
       </div>
     </div>
 
-    <SubmitPerkModal repositoryUrl={repositoryUrl} baseBranch={repositoryBranch} submissionApiUrl={submissionApiUrl} />
   </main>
 </BaseLayout>
 
@@ -288,27 +288,36 @@ const structuredData = {
     margin-bottom: 1.5rem;
   }
 
-  .co-name {
+  .topic { display: block; }
+  .attribute-row { flex-wrap: wrap; }
+  .header-main, .main-column, .side-column { min-width: 0; overflow-wrap: anywhere; }
+  .amount-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
     font-size: 1.25rem;
     font-weight: 800;
-    text-transform: uppercase;
     letter-spacing: -0.02em;
   }
 
   .verified-pill {
     font-size: 0.7rem;
     font-weight: 700;
-    background: var(--highlight);
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    text-transform: uppercase;
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #06795b;
+    color: white;
+    flex: none;
   }
 
   .title {
-    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
     font-weight: 800;
-    line-height: 1;
-    margin: 0 0 1.5rem 0;
+    line-height: 1.1;
+    margin: 0;
     letter-spacing: -0.04em;
   }
 
@@ -316,7 +325,8 @@ const structuredData = {
     font-size: 1.25rem;
     color: var(--muted);
     max-width: 50ch;
-    line-height: 1.4;
+    margin: .75rem 0 0;
+    line-height: 1.5;
   }
 
   .header-action-box {
@@ -356,16 +366,17 @@ const structuredData = {
     line-height: 1.6;
   }
 
-  .prose p + p {
+  .prose :global(p:first-child) { margin-top: 0; }
+  .prose :global(p + p) {
     margin-top: 1rem;
   }
 
-  .prose ul {
+  .prose :global(ul) {
     padding-left: 1.5rem;
     margin-top: 2rem;
   }
 
-  .prose li {
+  .prose :global(li) {
     margin-bottom: 0.75rem;
   }
 
@@ -472,9 +483,17 @@ const structuredData = {
   }
 
   @media (max-width: 900px) {
+    .back-nav { padding: 1.25rem 0; }
+    .brand-row { margin-bottom: 1rem; gap: .75rem; }
+    .amount-row { font-size: 1.125rem; }
+    .summary-lead, .prose, .eligibility-card p { font-size: 1rem; }
+    .eligibility-card { padding: 1.25rem; }
+    .attribute-row { gap: 1rem; }
     .detail-header {
-      grid-template-columns: 1fr;
-      gap: 2rem;
+      padding-bottom: 1.75rem;
+      margin-bottom: 1.75rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
     }
     .grid-layout {
       grid-template-columns: 1fr;
@@ -485,6 +504,7 @@ const structuredData = {
     }
     .button.large {
       width: 100%;
+      padding: 1rem;
     }
   }
 </style>

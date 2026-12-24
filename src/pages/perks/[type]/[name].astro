@@ -1,0 +1,47 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import ProviderMark from "../../../components/ProviderMark.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { collections } from "../../../collections";
+
+export async function getStaticPaths() {
+  return (await collections()).map(group => ({
+    params: { type: group.type, name: group.path.split("/")[3] },
+    props: group,
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { title, entries, type, name, path } = Astro.props;
+const providers = entries.slice(0, 3).map(p => p.data.company).join(", ");
+const filters = new URLSearchParams({ [type]: name.toLowerCase() });
+---
+<BaseLayout title={`${title} | StartupPerks`}
+  canonicalUrl={new URL(path, Astro.site).href}
+  description={`${title}. Compare ${entries.length} offers including ${providers}. Review eligibility, limits and application steps.`}>
+  <main class="page-shell">
+    <SiteHeader />
+    <nav><a href="/perks/">← Categories and stages</a></nav>
+    <h1>{title}</h1>
+    <p>{entries.length} {entries.length === 1 ? "offer" : "offers"} · <a href={`/?${filters}`}>Search and filter these perks</a></p>
+    <ul>
+      {entries.map(({ id, data }) => (
+        <li><a href={`/perks/${id}/`}>
+          <div><ProviderMark slug={id} company={data.company} />{data.company}</div>
+          <div><strong>{data.amountDisplay}</strong><span>{data.eligibility}</span></div>
+        </a></li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
+<style>
+  nav { margin-top: 2rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.05em; margin: 1rem 0 0; line-height: 1.15; }
+  nav a, p a { text-decoration: underline; text-underline-offset: .2em; }
+  ul { list-style: none; margin: 2rem 0 4rem; padding: 0; }
+  li a { display: grid; grid-template-columns: 26% 1fr; gap: 1rem; padding: 1.25rem .5rem; border-top: 1px solid #dce2e7; overflow-wrap: anywhere; }
+  li a:hover { background: #f3f7ec; }
+  li div:first-child { display: flex; align-items: center; gap: .75rem; align-self: start; font-weight: 800; }
+  span { display: block; color: #526075; margin-top: .25rem; font-size: .925rem; max-width: 80ch; }
+  @media (max-width: 720px) { li a { grid-template-columns: 1fr; gap: .5rem; } }
+</style>
