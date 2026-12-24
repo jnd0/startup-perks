@@ -3,9 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const audience = {
   period: "30 days ending 24 December 2026",
-  visits: 1860,
-  pageViews: 3510,
-  homepageViews: 2000,
+  visits: 1850,
+  pageViews: 3500,
+  homepageViews: 1990,
 };
 const homepageShare = Math.round((audience.homepageViews / audience.pageViews) * 100);
 const contact = "admin@startup-perks.com";
@@ -14,7 +14,7 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
 
 <BaseLayout
   title="Sponsor StartupPerks"
-  description="See StartupPerks audience figures and how a 30-day homepage sponsorship puts your offer in front of founders comparing startup tools."
+  description="Explore the StartupPerks audience and feature your offer above the homepage directory where founders compare startup tools."
   canonicalUrl={new URL("/advertise/", Astro.site).href}
 >
   <div class="page-shell">
@@ -31,7 +31,7 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
           <h1>Reach founders <br />choosing their <em>tools.</em></h1>
           <p>
             Early-stage teams use StartupPerks to compare cloud credits, AI tools and software
-            discounts that fit their funding stage. Feature your offer above the directory for 30 days.
+            discounts that fit their funding stage. Put your offer at the top of the homepage directory.
           </p>
           <a class="button button-primary" href={enquiry}>Ask about sponsorship ↗</a>
         </div>
@@ -62,18 +62,17 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
           <p><strong>{homepageShare}%</strong> of page views were on the homepage.</p>
         </div>
         <p class="source">
-          Cloudflare Web Analytics estimates based on a 10% sample with bots excluded.
+          Cloudflare Web Analytics estimates browser traffic from a 10% sample with bots excluded.
           Repeat visits count. Page views don’t measure ad impressions.
         </p>
       </section>
 
-      <section class="pilot">
+      <section class="placement">
         <div>
-          <h2>The 30-day pilot</h2>
+          <h2>Featured placement</h2>
           <p>
             Your company and offer appear in a row labelled <strong>Sponsored</strong> above the
-            listings on the default homepage. The row disappears when visitors search, filter,
-            change the sort order or open saved perks.
+            listings in the default homepage view.
           </p>
           <p>
             Visitors go directly to your application page through a tagged campaign link.
@@ -83,8 +82,8 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
         <div>
           <h2>Check availability</h2>
           <p>
-            Email us your company name, offer link and preferred dates. We’ll review the offer
-            and confirm availability and terms privately before you book.
+            Email us your company name, offer link and preferred dates. We’ll review your offer
+            and agree on the campaign length, dates and terms by email before you book.
           </p>
           <a href={enquiry}>{contact} ↗</a>
         </div>
@@ -117,7 +116,7 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
   a {
     font-weight: 750;
   }
-  a:not(.button, .brand):hover, .pilot a {
+  a:not(.button, .brand):hover, .placement a {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -155,7 +154,7 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
     color: #506078;
     line-height: 1.65;
   }
-  .hero, .pilot {
+  .hero, .placement {
     padding-block: clamp(2rem, 4vw, 3.5rem);
   }
   .hero img {
@@ -213,15 +212,15 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
     font-size: 0.8125rem;
     margin-top: 1rem;
   }
-  .pilot {
+  .placement {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 8%;
   }
-  .pilot p {
+  .placement p {
     margin-top: 0.875rem;
   }
-  .pilot a {
+  .placement a {
     display: inline-block;
     margin-top: 1rem;
     overflow-wrap: anywhere;
@@ -245,7 +244,7 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
     .bar {
       flex: none;
     }
-    .pilot {
+    .placement {
       grid-template-columns: 1fr;
       gap: 1.75rem;
     }
