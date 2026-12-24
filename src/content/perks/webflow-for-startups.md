@@ -1,10 +1,10 @@
 ---
 company: Webflow
-title: Webflow for Startups workspace discounts
-summary: Webflow startup support can include free or discounted workspace and publishing plans for early teams.
+title: Webflow for Startups
+summary: Webflow stopped accepting new applications on June 30, 2026. Existing participants can use their codes within their original terms.
 perkType: discount
-amountDisplay: Free or discounted workspace plans (program-dependent)
-eligibility: Eligible startups through partner ecosystems or direct startup programs.
+amountDisplay: Program ended June 30, 2026
+eligibility: Only previously accepted participants within their original commitment can redeem a code.
 fundingStages:
   - Pre-seed
   - Seed
@@ -14,11 +14,11 @@ regions:
 categories:
   - Design
   - Marketing
-applyUrl: https://webflow.com/
-sourceUrl: "https://help.webflow.com/hc/en-us/articles/33961217659923-How-to-redeem-your-Webflow-for-startups-discount"
+applyUrl: https://help.webflow.com/hc/en-us/articles/33961217659923-How-to-redeem-your-Webflow-for-startups-discount
+sourceUrl: https://help.webflow.com/hc/en-us/articles/33961217659923-How-to-redeem-your-Webflow-for-startups-discount
 lastVerified: 2026-12-24
 verified: false
 isActive: false
 ---
 
-Offer structure may vary by startup partner and region. Confirm current program details before applying.
+Existing codes apply to monthly billing for eligible Site plans. Standard pricing applies once the original benefit expires.
