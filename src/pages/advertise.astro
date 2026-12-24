@@ -6,15 +6,19 @@ const audience = {
   visits: 1850,
   pageViews: 3500,
   homepageViews: 1990,
+  googleComViews: 840,
 };
-const homepageShare = Math.round((audience.homepageViews / audience.pageViews) * 100);
+const viewsPerVisit = (audience.pageViews / audience.visits).toFixed(2);
+const shareOfViews = (views: number) => Math.round((views / audience.pageViews) * 100);
+const homepageShare = shareOfViews(audience.homepageViews);
+const googleShare = shareOfViews(audience.googleComViews);
 const contact = "admin@startup-perks.com";
 const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Company%3A%20%0D%0AOffer%20URL%3A%20%0D%0APreferred%20dates%3A%20`;
 ---
 
 <BaseLayout
   title="Sponsor StartupPerks"
-  description="Explore the StartupPerks audience and feature your offer above the homepage directory where founders compare startup tools."
+  description="Explore StartupPerks homepage traffic and visitor engagement. Feature your offer where founders compare startup tools."
   canonicalUrl={new URL("/advertise/", Astro.site).href}
 >
   <div class="page-shell">
@@ -40,14 +44,10 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
 
       <section class="audience" aria-labelledby="audience-title">
         <div class="heading">
-          <h2 id="audience-title">Audience snapshot</h2>
+          <h2 id="audience-title">Traffic and engagement</h2>
           <p>{audience.period}</p>
         </div>
         <dl>
-          <div>
-            <dt>Visits</dt>
-            <dd>{audience.visits.toLocaleString("en-GB")}</dd>
-          </div>
           <div>
             <dt>Total page views</dt>
             <dd>{audience.pageViews.toLocaleString("en-GB")}</dd>
@@ -56,11 +56,20 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
             <dt>Homepage views</dt>
             <dd>{audience.homepageViews.toLocaleString("en-GB")}</dd>
           </div>
+          <div>
+            <dt>Views per visit</dt>
+            <dd>{viewsPerVisit}</dd>
+          </div>
         </dl>
         <div class="breakdown">
           <div class="bar" aria-hidden="true"><div style={{ width: homepageShare + "%" }}></div></div>
           <p><strong>{homepageShare}%</strong> of page views were on the homepage.</p>
         </div>
+        <p class="context">
+          StartupPerks had an estimated <strong>{audience.visits.toLocaleString("en-GB")} visits</strong>.
+          Links from www.google.com accounted for
+          <strong>{audience.googleComViews.toLocaleString("en-GB")} page views</strong> ({googleShare}% of all views).
+        </p>
         <p class="source">
           Cloudflare Web Analytics estimates browser traffic from a 10% sample with bots excluded.
           Repeat visits count. Page views don’t measure ad impressions.
@@ -208,9 +217,15 @@ const enquiry = `mailto:${contact}?subject=StartupPerks%20sponsorship&body=Compa
     background: var(--highlight);
     border-right: 2px solid var(--fg);
   }
+  .context {
+    margin-top: 1.25rem;
+  }
+  .audience strong {
+    color: var(--fg);
+  }
   .audience .source {
     font-size: 0.8125rem;
-    margin-top: 1rem;
+    margin-top: 0.75rem;
   }
   .placement {
     display: grid;

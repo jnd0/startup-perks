@@ -213,9 +213,11 @@ to age out badges. Inactive listings retain their archived URL but are excluded
 from results, the sitemap, related suggestions and tracking redirects.
 
 The enquiry page at `/advertise/` uses the existing contact mailbox. Its audience
-figures are a dated snapshot. Refresh the period, visits, total page views and
-views for `/` together in `src/pages/advertise.astro` from Cloudflare Web Analytics
-with bots excluded. Check the sample percentage in the source note as well.
+figures are a dated snapshot. Refresh the period, visits, total page views,
+views for `/` and page views referred by `www.google.com` together in
+`src/pages/advertise.astro` from Cloudflare Web Analytics with bots excluded.
+Use the same date range for all figures and check the sample percentage in the
+source note. The page calculates views per visit and both percentages at build time.
 
 To run a campaign, set `PUBLIC_SPONSOR_PERK` to the slug of an approved active offer and
 rebuild. Unset it and rebuild when the campaign ends. A separate sponsored link
