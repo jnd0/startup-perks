@@ -76,12 +76,13 @@ Notes:
 Outbound "Visit provider" links on perk pages go through a private redirect route instead of linking directly to the provider:
 
 ```text
-/perks/shor-payroll/  ->  Claim Offer  ->  /go/shor-payroll/  ->  302 to the perk's applyUrl
+/perks/shor-payroll/  ->  Visit provider  ->  /go/shor-payroll/  ->  302 to the tagged provider URL
 ```
 
 How it works:
 
-- An Astro integration in `astro.config.mjs` regenerates `functions/go/_map.ts` on every build. It maps every active perk id to its `applyUrl`, so adding a perk makes it trackable automatically. Set `DISABLE_REDIRECTS=1` at build time to fall back to direct provider links.
+- An Astro integration in `astro.config.mjs` regenerates `functions/go/_map.ts` on every build. It maps every active perk id to its tagged `applyUrl`, so adding a perk makes it trackable automatically. Set `DISABLE_REDIRECTS=1` at build time to fall back to direct provider links.
+- All outbound website links, including provider buttons, official sources, Markdown links and GitHub submissions, include `utm_source=startup-perks.com` unless the URL already has a source tag. The tag is also present on direct links when redirects are disabled. The site does not forward visitor query parameters.
 - The production Worker (`worker/index.ts`, wired up by `wrangler.jsonc` via `main` + the `ASSETS` binding) serves static assets first and handles `/go/*` requests itself, so redirects work on the deployed Worker.
 - `bun run dev` handles `/go/*` with a dev-server middleware injected by the same integration (redirect only, no counting).
 - Cloudflare Pages deployments are also supported via `functions/go/[slug].ts`.

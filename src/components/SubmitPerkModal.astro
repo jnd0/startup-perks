@@ -11,7 +11,14 @@ const categories = ["AI", "Cloud", "Developer Tools", "HR & Payroll", "Payments"
 const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
 ---
 
-<div id="submitModal" class="modal-root" hidden>
+<div
+  id="submitModal"
+  class="modal-root"
+  data-repository-url={repositoryUrl}
+  data-base-branch={baseBranch}
+  data-submission-api-url={submissionApiUrl}
+  hidden
+>
   <div class="modal-overlay" data-close-modal></div>
   
   <div class="modal-container" role="dialog" aria-modal="true">
@@ -86,17 +93,20 @@ const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
   </div>
 </div>
 
-<script is:inline define:vars={{ repositoryUrl, baseBranch, submissionApiUrl }}>
+<script>
+  import { outboundUrl } from "../../shared/outbound-url.mjs";
+
   function setupModal() {
     const modal = document.getElementById("submitModal");
     const closeBtn = document.getElementById("closeSubmitModal");
-    const overlay = document.querySelector("[data-close-modal]");
-    const form = document.getElementById("submitPerkForm");
+    const overlay = document.querySelector<HTMLElement>("[data-close-modal]");
+    const form = document.querySelector<HTMLFormElement>("#submitPerkForm");
     const feedback = document.getElementById("submitPerkFeedback");
-    const submitButton = document.getElementById("submitPerkButton");
+    const submitButton = document.querySelector<HTMLButtonElement>("#submitPerkButton");
     const disclaimer = document.getElementById("submitPerkDisclaimer");
 
     if (!modal) return;
+    const { repositoryUrl = "", baseBranch = "main", submissionApiUrl = "" } = modal.dataset;
 
     const hasSubmissionApi = typeof submissionApiUrl === "string" && submissionApiUrl.trim().length > 0;
     if (disclaimer) {
@@ -133,20 +143,21 @@ const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
       if (e.key === 'Escape' && !modal.hidden) hide();
     });
 
-    const toSlug = (value) =>
+    const toSlug = (value: string) =>
       value
         .toLowerCase()
         .trim()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "") || "new-perk";
 
-    const yamlString = (val) =>
+    const yamlString = (val: string) =>
       `"${val
         .replaceAll("\\", "\\\\")
         .replaceAll('"', '\\"')
         .replaceAll("\n", " ")}"`;
 
-    const createMarkdown = ({ company, type, amount, eligibility, category, stage, urlField }) => {
+    type PerkFields = Record<"company" | "type" | "amount" | "eligibility" | "category" | "stage" | "urlField", string>;
+    const createMarkdown = ({ company, type, amount, eligibility, category, stage, urlField }: PerkFields) => {
       const today = new Date().toISOString().slice(0, 10);
       return `---
 company: ${yamlString(company)}
@@ -173,24 +184,25 @@ Added via ledger submit form.
 `;
     };
 
-    const buildGithubCreateUrl = ({ company, type, amount, eligibility, category, stage, urlField }) => {
+    const buildGithubCreateUrl = (fields: PerkFields) => {
+      const { company, type } = fields;
       const match = repositoryUrl.match(/github\.com\/([^/]+\/[^/]+?)(?:\.git|\/)?$/i);
       const repoSlug = match ? match[1] : "";
       if (!repoSlug) return "";
 
       const filename = `${toSlug(company)}-${type}.md`;
-      const markdown = createMarkdown({ company, type, amount, eligibility, category, stage, urlField });
+      const markdown = createMarkdown(fields);
 
       return `https://github.com/${repoSlug}/new/${baseBranch}/src/content/perks?filename=${encodeURIComponent(filename)}&value=${encodeURIComponent(markdown)}&message=${encodeURIComponent(`feat: add ${company} perk`)}`;
     };
 
-    const setFeedback = (message, isError = false) => {
+    const setFeedback = (message: string, isError = false) => {
       if (!feedback) return;
       feedback.textContent = message;
       feedback.classList.toggle("is-error", isError);
     };
 
-    const setSubmitting = (isSubmitting, label = "Submit Perk") => {
+    const setSubmitting = (isSubmitting: boolean, label = "Submit Perk") => {
       if (!submitButton) return;
       submitButton.textContent = label;
       submitButton.disabled = isSubmitting;
@@ -237,7 +249,7 @@ Added via ledger submit form.
             }
 
             if (result.prUrl) {
-              window.open(result.prUrl, "_blank");
+              window.open(outboundUrl(result.prUrl), "_blank");
             }
 
             setFeedback("PR created successfully. Opening now...");
@@ -258,7 +270,7 @@ Added via ledger submit form.
           return;
         }
 
-        window.open(githubUrl, "_blank");
+        window.open(outboundUrl(githubUrl), "_blank");
         setFeedback("Redirecting to GitHub...");
         setTimeout(hide, 1500);
       };

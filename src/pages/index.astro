@@ -1,4 +1,5 @@
 ---
+import { outboundUrl } from "../../shared/outbound-url.mjs";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -14,9 +15,8 @@ const perks = ((await getCollection("perks")) as CollectionEntry<"perks">[])
 
 // Only approved, active programs can be promoted. Keep the directory order independent.
 const sponsor = perks.find((perk) => perk.id === import.meta.env.PUBLIC_SPONSOR_PERK);
-const destination = sponsor && new URL(sponsor.data.applyUrl);
+const destination = sponsor && new URL(outboundUrl(sponsor.data.applyUrl));
 if (destination) {
-  destination.searchParams.set("utm_source", "startup-perks");
   destination.searchParams.set("utm_medium", "sponsored");
   destination.searchParams.set("utm_campaign", sponsor!.id);
 }
@@ -286,7 +286,7 @@ const structuredData = {
       <a href="/contributing/">Contribute</a>
       <a href="/faq/">FAQ</a>
       <a href="/advertise/">Sponsor the directory</a>
-      <a href={repositoryUrl}>GitHub ↗</a>
+      <a href={outboundUrl(repositoryUrl)}>GitHub ↗</a>
     </footer>
     <SubmitPerkModal
       repositoryUrl={repositoryUrl}

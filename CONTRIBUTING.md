@@ -53,7 +53,7 @@ Add caveats here, such as partner-only tracks, deadlines, or limited regions.
 
 ## Outbound links
 
-The `applyUrl` you add is used verbatim in frontmatter, sitemaps, and structured data. On the rendered page, the "Claim Offer" button is automatically rewritten to `/go/<perk-id>/`, a redirect route that counts clicks privately before forwarding to your `applyUrl`. No extra configuration is needed when adding a perk.
+Use the official URLs and keep any partner-supplied referral codes or campaign tags. The build adds `utm_source=startup-perks.com` to external provider links that lack a `utm_source`, including links in the description. The “Visit provider” button uses `/go/<perk-id>/` to count clicks privately before forwarding visitors. Structured data keeps the original `applyUrl`.
 
 ## Helpful commands
 

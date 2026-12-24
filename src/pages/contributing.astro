@@ -1,4 +1,5 @@
 ---
+import { outboundUrl } from "../../shared/outbound-url.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const repositoryUrl = import.meta.env.PUBLIC_REPO_URL ?? "https://github.com/jnd0/startup-perks";
@@ -96,7 +97,7 @@ const structuredData = {
         </div>
         <h2>Manual Submission</h2>
         <p>Fork our repository, add a Markdown file in <code>src/content/perks</code>, and open a pull request.</p>
-        <a href={repositoryUrl} target="_blank" rel="noopener" class="button button-secondary">View Repository</a>
+        <a href={outboundUrl(repositoryUrl)} target="_blank" rel="noopener" class="button button-secondary">View Repository</a>
       </div>
     </section>
 

@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
+import { outboundUrl } from './shared/outbound-url.mjs';
 
 const site = process.env.PUBLIC_SITE_URL ?? 'https://startup-perks.com';
 
@@ -25,7 +26,7 @@ function buildRedirectMap(rootDir) {
     }
     const applyUrl = frontmatter[1].match(/^applyUrl:\s*['"]?(\S+?)['"]?\s*$/m);
     if (!applyUrl) continue;
-    redirects[file.replace(/\.md$/, '')] = applyUrl[1];
+    redirects[file.replace(/\.md$/, '')] = outboundUrl(applyUrl[1]);
   }
   return redirects;
 }
@@ -78,8 +79,19 @@ function redirectMap() {
   };
 }
 
+// Include links inside Markdown descriptions, such as alternative claim pages.
+function tagOutboundLinks() {
+  return function transform(node) {
+    if (node.tagName === 'a' && typeof node.properties?.href === 'string') {
+      node.properties.href = outboundUrl(node.properties.href);
+    }
+    node.children?.forEach(transform);
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site,
+  markdown: { rehypePlugins: [tagOutboundLinks] },
   integrations: [redirectMap(), sitemap({ filter: url => !inactivePerks.has(new URL(url).pathname) })],
 });
