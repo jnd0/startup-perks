@@ -1,11 +1,11 @@
 ---
 company: "Auditsuisse Assurance"
-title: "Complimentary SOC 2 Type 1 Audit + Web App Penetration Test when you purchase your SOC 2 Type 2 from Auditsuisse in Auditsuisse Assurance Credits"
-summary: "Official startup program for Auditsuisse Assurance."
+title: "Auditsuisse startup SOC 2 package"
+summary: "The package includes two additional services when you commission a paid SOC 2 Type 2 examination."
 perkType: "mixed"
-amountDisplay: "Complimentary SOC 2 Type 1 Audit + Web App Penetration Test when you purchase your SOC 2 Type 2 from Auditsuisse"
+amountDisplay: "Type 1 audit and web app test with a Type 2 purchase"
 currency: "USD"
-eligibility: "VC-backed SaaS companies with less than 50 employees, under $1M ARR, and less than $5M in funding undergoing a first-time SOC 2 examination."
+eligibility: "VC-backed SaaS businesses under $1 million ARR undergoing a first SOC 2 examination."
 fundingStages:
   - "Pre-seed"
   - "Seed"
@@ -15,9 +15,16 @@ categories:
   - "Security"
 applyUrl: "https://auditsuisse.com/lp/startups/"
 sourceUrl: "https://auditsuisse.com/lp/startups/"
-lastVerified: 2026-07-16
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Added via ledger submit form.
+**How to apply**
+
+Request an assessment with your funding, revenue and audit history.
+
+**Limits and costs**
+
+Get a quote for the Type 2 engagement before committing. The Type 1 examination and web application penetration test are bundled with that purchase.

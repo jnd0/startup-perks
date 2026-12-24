@@ -12,6 +12,7 @@ categories: [Productivity, AI]
 applyUrl: https://aitho.app/perks.html
 sourceUrl: https://aitho.app/perks.html
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

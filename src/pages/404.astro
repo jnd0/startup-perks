@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+---
+<BaseLayout title="Page not found | StartupPerks" noindex>
+  <div class="page-shell">
+    <SiteHeader />
+    <main>
+      <p>404</p>
+      <h1>Page not found</h1>
+      <p>This link may be out of date. Search the directory or browse by startup stage.</p>
+      <a class="button button-primary" href="/">Search perks</a>
+      <a class="button" href="/perks/#stage">Browse by stage</a>
+    </main>
+  </div>
+</BaseLayout>
+<style>
+  main { padding: 10vh 0; max-width: 52ch; }
+  h1 { font-size: clamp(2rem, 5vw, 4rem); margin: 0; letter-spacing: -.05em; }
+  p { color: var(--muted); }
+  .button { margin: 1rem .5rem 0 0; }
+</style>

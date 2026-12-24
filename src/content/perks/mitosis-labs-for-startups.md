@@ -12,6 +12,7 @@ categories: [AI, Developer Tools]
 applyUrl: https://mitosislabs.ai/startups
 sourceUrl: https://mitosislabs.ai/startups
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

@@ -1,11 +1,10 @@
 ---
 company: Braintrust
-title: Braintrust for Startups
-summary: AI evaluation and testing platform for startups. Build, test, and evaluate AI agents and LLM applications.
-perkType: credit
-amountDisplay: Startup credits
-creditValueUsd: 5000
-eligibility: AI startups building LLM applications or AI agents needing evaluation tools.
+title: "Braintrust for Startups"
+summary: "Funding source determines the length of the Pro subscription."
+perkType: "discount"
+amountDisplay: "6 or 12 months of Pro free"
+eligibility: "New Braintrust customers at Series A or earlier with venture backing."
 fundingStages:
   - Pre-seed
   - Seed
@@ -15,11 +14,18 @@ regions:
 categories:
   - AI
   - Developer Tools
-applyUrl: https://braintrustdata.com/
-sourceUrl: https://braintrustdata.com/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.braintrust.dev/startups"
+sourceUrl: "https://www.braintrust.dev/startups"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Braintrust is the enterprise-grade platform for evaluating and testing AI. Startups can build reliable AI systems with comprehensive testing, tracing, and evaluation tools.
+**How to apply**
+
+Enter your work email, website and total venture funding. Name the referring firm if you are in a partner portfolio.
+
+**Limits and costs**
+
+At least $100,000 in VC funding qualifies for six months. Startups backed by partner firms can qualify for 12 months. Check Pro usage limits and pricing before extending access.

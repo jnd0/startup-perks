@@ -1,24 +1,22 @@
 ---
 company: Mailgun
-title: Mailgun startup email credits
-summary: Mailgun startup programs can include credits or discounted messaging plans for product and transactional email.
-perkType: credit
-amountDisplay: Email sending credits (program-dependent)
-eligibility: Early-stage startups in approved partner networks or startup programs.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Mailgun Send Free plan"
+summary: "Test SMTP and API delivery with a monthly cap of 3,000 emails."
+perkType: "free"
+amountDisplay: "100 emails per day"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Marketing
   - Developer Tools
-applyUrl: https://www.mailgun.com/
-sourceUrl: https://www.mailgun.com/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://www.mailgun.com/pricing/"
+sourceUrl: "https://www.mailgun.com/pricing/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Offer specifics vary by route and campaign period. Confirm current startup credit terms before applying.
+Choose Free under Send. Both the daily and monthly limits apply, so this plan works best for low-volume transactional mail.

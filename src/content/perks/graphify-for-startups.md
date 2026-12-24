@@ -12,6 +12,7 @@ categories: [Developer Tools, AI]
 applyUrl: https://graphify.com/startups
 sourceUrl: https://graphify.com/startups
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

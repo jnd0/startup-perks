@@ -1,11 +1,10 @@
 ---
 company: Vast.ai
-title: Vast.ai startup program
-summary: $2,500 in free GPU credits for AI startups. Distributed AI infrastructure with competitive pricing.
-perkType: credit
-amountDisplay: $2,500 GPU credits
-creditValueUsd: 2500
-eligibility: AI startups looking to move GPU workloads to Vast.ai infrastructure.
+title: "Vast.ai Startup Credit Matching"
+summary: "Vast.ai matches approved compute spending. A $2,500 match is an example, not a guaranteed upfront grant."
+perkType: "credit"
+amountDisplay: "Matching credits on GPU spend"
+eligibility: "Teams already training models, running inference or scaling production workloads with committed GPU spending."
 fundingStages:
   - Pre-seed
   - Seed
@@ -16,11 +15,18 @@ categories:
   - AI
   - Cloud
   - Infrastructure
-applyUrl: https://vast.ai/
-sourceUrl: https://vast.ai/article/vast-ai-startup-program
-lastVerified: 2026-02-14
+applyUrl: "https://vast.ai/startup"
+sourceUrl: "https://vast.ai/startup"
+lastVerified: 2026-12-24
 verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Vast.ai offers $2,500 in free GPU credits for startups that move their AI workloads to Vast.ai. Get access to distributed GPU infrastructure with flexible pricing options.
+**How to apply**
+
+Describe the workload and expected spend in the startup application. Wait for verification and written terms before committing compute.
+
+**Limits and costs**
+
+A $500 qualifying spend can earn $500 in credits. Confirm the maximum match, eligible charges and deadline with Vast.ai because the examples are not a published universal cap.

@@ -13,6 +13,7 @@ categories: [Marketing, Sales, AI]
 applyUrl: https://calven.ai/startups
 sourceUrl: https://calven.ai/startups
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

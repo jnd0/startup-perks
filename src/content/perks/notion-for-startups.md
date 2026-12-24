@@ -1,10 +1,10 @@
 ---
 company: Notion
-title: Notion for Startups workspace credits
-summary: Notion for Startups provides product credits and discounted plans for startups accepted through partner communities.
-perkType: credit
-amountDisplay: Up to 6 months free on eligible plans
-eligibility: Early-stage startups in approved incubators, accelerators, and venture partner ecosystems.
+title: "Notion for Startups"
+summary: "Non-paying teams can apply directly for three months or through select partners for six."
+perkType: "trial"
+amountDisplay: "Up to 6 months of Business with Notion AI"
+eligibility: "Fewer than 100 employees and no current paid subscription. The direct application requires a live business website and company email."
 fundingStages:
   - Bootstrapped
   - Pre-seed
@@ -16,9 +16,16 @@ categories:
   - Collaboration
 applyUrl: https://www.notion.com/startups
 sourceUrl: https://www.notion.com/startups
-lastVerified: 2026-02-05
+lastVerified: 2026-12-24
 verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-This program is usually offered as free months or credits for selected plans, not direct cash. Confirm the exact plan details before applying.
+**How to apply**
+
+Check the partner list first. If your investor is listed, use its referral details. Otherwise apply with your company domain.
+
+**Limits and costs**
+
+Small businesses with fewer than ten employees or applicants with incomplete company details may receive one month. Check the workspace member count and billing date before continuing on Business.

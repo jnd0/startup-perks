@@ -13,6 +13,7 @@ categories: [Marketing, Productivity]
 applyUrl: https://liite.co/startups
 sourceUrl: https://liite.co/startups
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

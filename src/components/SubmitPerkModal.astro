@@ -1,4 +1,6 @@
 ---
+import { categories, stages } from "../catalog";
+
 interface Props {
   repositoryUrl?: string;
   baseBranch?: string;
@@ -6,24 +8,19 @@ interface Props {
 }
 
 const { repositoryUrl = "", baseBranch = "main", submissionApiUrl = "" } = Astro.props;
-
-const categories = ["AI", "Cloud", "Developer Tools", "HR & Payroll", "Payments", "Fintech", "Security", "Marketing", "Sales", "Productivity"];
-const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
 ---
 
-<div
+<dialog
   id="submitModal"
+  aria-labelledby="modalTitle"
   class="modal-root"
   data-repository-url={repositoryUrl}
   data-base-branch={baseBranch}
   data-submission-api-url={submissionApiUrl}
-  hidden
 >
-  <div class="modal-overlay" data-close-modal></div>
-  
-  <div class="modal-container" role="dialog" aria-modal="true">
+  <div class="modal-container">
     <header class="modal-header">
-      <h2 class="modal-title">Submit Perk</h2>
+      <h2 class="modal-title" id="modalTitle">Submit Perk</h2>
       <button id="closeSubmitModal" class="close-button" aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -34,26 +31,28 @@ const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
         <div class="form-section">
           <label class="field">
             <span class="label">Company Name</span>
-            <input class="input" name="company" required placeholder="e.g. Stripe" />
+            <input class="input" name="company" minlength="2" required placeholder="e.g. Stripe" />
           </label>
 
           <div class="field">
-            <span class="label">Perk Type</span>
-            <div class="segmented-control">
+            <span class="label" id="typeLabel">Perk Type</span>
+            <div class="segmented-control" role="radiogroup" aria-labelledby="typeLabel">
               <label><input type="radio" name="perkType" value="credit" checked /> <span>Credit</span></label>
               <label><input type="radio" name="perkType" value="discount" /> <span>Discount</span></label>
+              <label><input type="radio" name="perkType" value="trial" /> <span>Trial</span></label>
+              <label><input type="radio" name="perkType" value="free" /> <span>Free plan</span></label>
               <label><input type="radio" name="perkType" value="mixed" /> <span>Mixed</span></label>
             </div>
           </div>
 
           <label class="field">
             <span class="label">Value (Display)</span>
-            <input class="input" name="amountDisplay" required placeholder="e.g. $50,000" />
+            <input class="input" name="amountDisplay" minlength="2" required placeholder="e.g. $50,000" />
           </label>
 
           <label class="field">
             <span class="label">Eligibility Wording</span>
-            <textarea class="textarea" name="eligibility" rows="2" required placeholder="e.g. For Seed stage startups..."></textarea>
+            <textarea class="textarea" name="eligibility" minlength="12" rows="2" required placeholder="e.g. For Seed stage startups..."></textarea>
           </label>
 
           <div class="field-row">
@@ -65,7 +64,7 @@ const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
             </label>
 
             <label class="field">
-              <span class="label">Minimum Stage</span>
+              <span class="label">Startup Stage</span>
               <select class="select" name="fundingStages" required>
                 {stages.map(s => <option value={s}>{s}</option>)}
               </select>
@@ -91,15 +90,14 @@ const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
       </form>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
   import { outboundUrl } from "../../shared/outbound-url.mjs";
 
   function setupModal() {
-    const modal = document.getElementById("submitModal");
+    const modal = document.querySelector<HTMLDialogElement>("#submitModal");
     const closeBtn = document.getElementById("closeSubmitModal");
-    const overlay = document.querySelector<HTMLElement>("[data-close-modal]");
     const form = document.querySelector<HTMLFormElement>("#submitPerkForm");
     const feedback = document.getElementById("submitPerkFeedback");
     const submitButton = document.querySelector<HTMLButtonElement>("#submitPerkButton");
@@ -115,20 +113,19 @@ const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
         : "This will open a pre-filled Pull Request on GitHub.";
     }
 
-    const hide = () => {
-      modal.hidden = true;
-      document.body.style.overflow = "";
+    const hide = () => modal.close();
+    modal.onclose = () => {
       // Clear the openModal URL parameter
       const url = new URL(window.location.href);
       if (url.searchParams.get("openModal") === "true") {
         url.searchParams.delete("openModal");
-        window.history.replaceState({}, "", url.toString());
+        window.history.replaceState(history.state, "", url.toString());
       }
     };
 
     const show = () => {
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
+      modal.showModal();
+      modal.querySelector(".modal-body")?.scrollTo(0, 0);
     };
 
     // Attach to triggers
@@ -136,12 +133,10 @@ const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
     if (trigger) trigger.onclick = show;
 
     if (closeBtn) closeBtn.onclick = hide;
-    if (overlay) overlay.onclick = hide;
-
-    // Handle escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) hide();
-    });
+    modal.onclick = event => {
+      if (event.target === modal) hide();
+    };
+    if (new URLSearchParams(location.search).get("openModal") === "true") show();
 
     const toSlug = (value: string) =>
       value
@@ -161,8 +156,8 @@ const stages = ["Bootstrap", "Seed", "Series A", "Series B+"];
       const today = new Date().toISOString().slice(0, 10);
       return `---
 company: ${yamlString(company)}
-title: ${yamlString(`${amount} in ${company} Credits`)}
-summary: ${yamlString(`Official startup program for ${company}.`)}
+title: ${yamlString(`${company} startup offer (${amount})`)}
+summary: ${yamlString(`${company} offers ${amount}. Check the eligibility requirements before applying.`)}
 perkType: ${yamlString(type)}
 amountDisplay: ${yamlString(amount)}
 currency: "USD"
@@ -176,11 +171,12 @@ categories:
 applyUrl: ${yamlString(urlField)}
 sourceUrl: ${yamlString(urlField)}
 lastVerified: ${today}
+changedAt: ${today}
 verified: false
 isActive: true
 ---
 
-Added via ledger submit form.
+Check the official program page for application steps, limits and renewal terms.
 `;
     };
 
@@ -281,39 +277,42 @@ Added via ledger submit form.
 </script>
 
 <style>
+  :global(html:has(#submitModal[open])) { overflow: hidden; }
+
   .modal-root {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1.5rem;
+    width: min(480px, 100% - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    color: var(--fg);
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   }
 
-  .modal-root[hidden] {
-    display: none !important;
-  }
-
-  .modal-overlay {
-    position: absolute;
-    inset: 0;
+  .modal-root::backdrop {
     background: rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(4px);
   }
 
   .modal-container {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
   }
 
+  .modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem;
+  }
+
+  .field, .form-section, .select { min-width: 0; }
+
   .modal-header {
+    flex: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -340,10 +339,6 @@ Added via ledger submit form.
 
   .close-button:hover {
     color: var(--fg);
-  }
-
-  .modal-body {
-    padding: 2rem;
   }
 
   .submit-form {
@@ -386,7 +381,7 @@ Added via ledger submit form.
 
   .segmented-control {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: auto auto auto auto auto;
     background: #f5f5f5;
     padding: 3px;
     border-radius: 8px;
@@ -397,13 +392,18 @@ Added via ledger submit form.
   }
 
   .segmented-control input {
-    display: none;
+    position: absolute;
+    opacity: 0;
+  }
+
+  .segmented-control input:focus-visible + span {
+    outline: 3px solid #46804e;
   }
 
   .segmented-control span {
     display: block;
     text-align: center;
-    padding: 0.5rem;
+    padding: 0.5rem 0.25rem;
     font-size: 0.85rem;
     font-weight: 600;
     border-radius: 6px;
@@ -452,7 +452,11 @@ Added via ledger submit form.
   }
 
   @media (max-width: 480px) {
-    .modal-body { padding: 1.5rem; }
+    .modal-header, .modal-body { padding: 1rem; }
+    .input, .select, .textarea { font-size: 16px; }
     .field-row { grid-template-columns: 1fr; }
+    .segmented-control { grid-template-columns: repeat(6, 1fr); }
+    .segmented-control label { grid-column: span 2; }
+    .segmented-control label:nth-child(n+4) { grid-column: span 3; }
   }
 </style>

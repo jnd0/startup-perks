@@ -1,10 +1,10 @@
 ---
 company: Mixpanel
-title: Mixpanel for Startups analytics credits
-summary: Mixpanel startup offerings can provide growth plan credits or discounted analytics access for early-stage teams.
-perkType: mixed
-amountDisplay: Free Growth plan credits (program-dependent)
-eligibility: Qualifying startups via startup programs, partner networks, or direct eligibility checks.
+title: "Mixpanel for Startups"
+summary: "Access analytics and up to one million session replays during the startup year."
+perkType: "trial"
+amountDisplay: "One year free with a billion events"
+eligibility: "Early product teams accepted into the Mixpanel Startup Program. Check implementation requirements when applying."
 fundingStages:
   - Pre-seed
   - Seed
@@ -14,11 +14,18 @@ regions:
 categories:
   - Analytics
   - Product
-applyUrl: https://mixpanel.com/home/
-sourceUrl: https://mixpanel.com/home/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://mixpanel.com/startups/"
+sourceUrl: "https://mixpanel.com/startups/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Program scope may vary by region and plan. Verify active startup benefit details with Mixpanel.
+**How to apply**
+
+Follow Join Now and check the onboarding requirements before sending production events.
+
+**Limits and costs**
+
+Estimate monthly events and replays separately. Confirm overage terms if you expect more than one billion events. Choose a follow-on plan before the year ends.

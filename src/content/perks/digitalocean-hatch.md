@@ -1,12 +1,11 @@
 ---
 company: DigitalOcean
-title: DigitalOcean Hatch startup credits
-summary: DigitalOcean Hatch supports startups with cloud credits and technical resources to help teams launch and scale.
-perkType: credit
-amountDisplay: Up to $5,000 in credits
-creditValueUsd: 5000
+title: "DigitalOcean Startups"
+summary: "The credit amount depends on the startup partner. Standard support is included for 15 months."
+perkType: "credit"
+amountDisplay: "12 months of cloud credits"
 currency: USD
-eligibility: Early-stage startups accepted into Hatch through direct or partner applications.
+eligibility: "Product startups with at most $10 million raised, a company website and a matching email address. Agencies and other service businesses are excluded."
 fundingStages:
   - Bootstrapped
   - Pre-seed
@@ -18,9 +17,16 @@ categories:
   - Infrastructure
 applyUrl: https://www.digitalocean.com/startups
 sourceUrl: https://www.digitalocean.com/startups
-lastVerified: 2026-02-06
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Credit allocations may vary by startup stage and partner route. Confirm latest Hatch program details before applying.
+**How to apply**
+
+Ask your accelerator or VC about its award level. Register a DigitalOcean team account with your company email and apply through the startup page.
+
+**Limits and costs**
+
+The cloud credit and support periods end at different times. Check your actual award before sizing workloads. GPU access requires a separate invitation.

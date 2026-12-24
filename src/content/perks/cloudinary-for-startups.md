@@ -1,24 +1,21 @@
 ---
 company: Cloudinary
-title: Cloudinary for Startups media credits
-summary: Cloudinary startup benefits can include media processing and bandwidth credits for early-stage products.
-perkType: credit
-amountDisplay: Media and bandwidth credits (program-dependent)
-eligibility: Startups meeting Cloudinary startup criteria, often through approved partner channels.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Cloudinary Startup Plan"
+summary: "Discuss pricing for media storage, transformations and delivery with the startup sales team."
+perkType: "discount"
+amountDisplay: "Startup plan by request"
+eligibility: "Startups building image or video workflows. Cloudinary reviews requests individually."
+fundingStages: ["Pre-seed", "Seed", "Series A"]
 regions:
   - Global
 categories:
   - Developer Tools
   - Performance
-applyUrl: https://cloudinary.com/
-sourceUrl: https://cloudinary.com/
-lastVerified: 2026-02-06
+applyUrl: "https://cloudinary.com/solutions/cloudinary-for-startups"
+sourceUrl: "https://cloudinary.com/solutions/cloudinary-for-startups"
+lastVerified: 2026-12-24
 verified: false
 isActive: true
 ---
 
-Credit scope and usage constraints may vary by cohort. Confirm current startup offer details on official Cloudinary pages.
+Complete the sales form with your expected storage and traffic. Ask for the included transformations, bandwidth and renewal rate before committing.

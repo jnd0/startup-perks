@@ -4,14 +4,12 @@ import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PerkCard from "../components/PerkCard.astro";
-import SubmitPerkModal from "../components/SubmitPerkModal.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { compareValue, stages } from "../catalog";
 
 const perks = ((await getCollection("perks")) as CollectionEntry<"perks">[])
   .filter((entry: CollectionEntry<"perks">) => entry.data.isActive)
-  .sort(
-    (a: CollectionEntry<"perks">, b: CollectionEntry<"perks">) =>
-      (b.data.creditValueUsd ?? 0) - (a.data.creditValueUsd ?? 0),
-  );
+  .sort((a, b) => compareValue(a.data.creditValueUsd, b.data.creditValueUsd));
 
 // Only approved, active programs can be promoted. Keep the directory order independent.
 const sponsor = perks.find((perk) => perk.id === import.meta.env.PUBLIC_SPONSOR_PERK);
@@ -24,13 +22,9 @@ if (destination) {
 const categories = [
   ...new Set(perks.flatMap((perk: CollectionEntry<"perks">) => perk.data.categories)),
 ].sort();
-const fundingStages = [
-  ...new Set(perks.flatMap((perk: CollectionEntry<"perks">) => perk.data.fundingStages)),
-].sort();
+const fundingStages = stages.filter(stage => perks.some(perk => perk.data.fundingStages.includes(stage)));
 
 const repositoryUrl = import.meta.env.PUBLIC_REPO_URL ?? "https://github.com/jnd0/startup-perks";
-const repositoryBranch = import.meta.env.PUBLIC_REPO_BRANCH ?? "main";
-const submissionApiUrl = import.meta.env.PUBLIC_SUBMISSION_API_URL ?? "";
 const siteUrl = Astro.site ?? new URL("https://startup-perks.com");
 const canonicalUrl = new URL("/", siteUrl).toString();
 const organizationId = `${canonicalUrl}#organization`;
@@ -43,34 +37,6 @@ const itemListElements = perks.map((perk: CollectionEntry<"perks">, index: numbe
   url: new URL(`/perks/${perk.id}/`, siteUrl).toString(),
   name: `${perk.data.company}: ${perk.data.amountDisplay}`,
 }));
-
-const faqData = [
-  {
-    question: "What are startup perks?",
-    answer:
-      "Startup perks are free credits, discounts, and trial programs offered by companies to help early-stage startups save money on software, cloud services, and tools.",
-  },
-  {
-    question: "How do I apply for startup credits?",
-    answer:
-      "Open a listing to check the requirements and follow the link to the provider. Most programs require proof of startup status, such as incorporation documents or investor letters.",
-  },
-  {
-    question: "Are these startup programs really free?",
-    answer:
-      "Yes, all the perks listed are free or heavily discounted for qualifying startups. Some require accreditation or partner program membership.",
-  },
-  {
-    question: "How much can startups save with these perks?",
-    answer:
-      "Savings depend on your stage, region, funding partners and usage. Listed maximums are conditional and may not combine.",
-  },
-  {
-    question: "Which companies offer the best startup programs?",
-    answer:
-      "Top companies offering startup perks include AWS, Google Cloud, Microsoft Azure, OpenAI, Vercel, Stripe, and many more.",
-  },
-];
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -98,17 +64,6 @@ const structuredData = {
         target: `${canonicalUrl}?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faqData.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answer,
-        },
-      })),
     },
     {
       "@type": "CollectionPage",
@@ -141,26 +96,14 @@ const structuredData = {
   structuredData={structuredData}
 >
   <main class="page-shell">
-    <header class="mast">
-      <a href="/" class="brand">
-        <img src="/favicon.svg" width="34" height="34" alt="" />
-        Startup<span>Perks</span>
-      </a>
-      <nav>
-        <a href="/faq/">FAQ</a>
-        <a href="/advertise/">Advertise</a>
-        <button id="openSubmitModalBtn" class="button button-primary">
-          <span aria-hidden="true">＋</span> Submit perk
-        </button>
-      </nav>
-    </header>
+    <SiteHeader />
     <section class="hero">
       <div>
         <h1>
           Save on your <em>stack.</em>
         </h1>
         <p>
-          Explore {perks.length} startup credits, discounts and free trials. <br />
+          Explore {perks.length} credits, discounts, free plans and trials. <br />
           Find offers that fit your stage and save them for later.
         </p>
       </div>
@@ -186,17 +129,17 @@ const structuredData = {
           aria-label="Search perks"
           name="q"
           type="search"
-          placeholder="Search companies, tools or perks…"
+          placeholder="Search companies or perks…"
           autocomplete="off"
         />
       </label>
       {[
         { name: "category", label: "Category", options: categories },
-        { name: "stage", label: "Startup stage", options: fundingStages },
+        { name: "stage", label: "Stage", options: fundingStages },
       ].map(({ name, label, options }) => (
         <details name="filters">
           <summary>
-            {label}
+            {name === "stage" ? <span class="stage-label"><span>Startup </span>{label}</span> : label}
             <span data-count={name}></span>
           </summary>
           <div class="choices">
@@ -211,7 +154,7 @@ const structuredData = {
       ))}
       <label class="check">
         <input id="verifiedOnly" type="checkbox" />
-        Verified only
+        <span>Verified<span class="qualifier"> only</span></span>
       </label>
     </section>
     <div class="results-bar">
@@ -235,7 +178,7 @@ const structuredData = {
           Saved <span id="savedCount">0</span>
         </button>
       </div>
-      <span id="totalCount" role="status"></span>
+      <span id="totalCount" role="status">{perks.length} results</span>
       <button id="clearFilters" hidden>
         Reset
       </button>
@@ -283,16 +226,12 @@ const structuredData = {
       Storage is unavailable. Changes to your saved perks will only last on this page.
     </p>
     <footer>
+      <a href="/updates.xml">Updates (RSS)</a>
       <a href="/contributing/">Contribute</a>
       <a href="/faq/">FAQ</a>
       <a href="/advertise/">Sponsor the directory</a>
       <a href={outboundUrl(repositoryUrl)}>GitHub ↗</a>
     </footer>
-    <SubmitPerkModal
-      repositoryUrl={repositoryUrl}
-      baseBranch={repositoryBranch}
-      submissionApiUrl={submissionApiUrl}
-    />
   </main>
   <script>
     import { initDirectory } from "../directory";
@@ -304,9 +243,6 @@ const structuredData = {
     --cols: 22% minmax(0, 1fr) 21% 92px 32px;
     max-width: 1240px;
   }
-  .mast,
-  .mast nav,
-  .brand,
   .hero,
   .tools,
   .results-bar,
@@ -320,43 +256,16 @@ const structuredData = {
     display: flex;
     align-items: center;
   }
-  .mast,
   .hero {
     justify-content: space-between;
   }
-  .mast {
-    height: 84px;
-    border-bottom: 1px solid #e0e5e9;
-  }
-  .brand {
-    font-size: 25px;
-    letter-spacing: -0.06em;
-    font-weight: 800;
-  }
-  .brand img {
-    margin-right: 10px;
-  }
-  .brand span {
-    font-weight: 400;
-    color: #667588;
-  }
-  nav,
   footer {
     gap: 28px;
     font-size: 14px;
     font-weight: 700;
   }
-  nav a:hover,
   footer a:hover {
     text-decoration: underline;
-  }
-  .mast button {
-    padding: 9px 18px;
-    gap: 6px;
-    border-radius: 10px;
-  }
-  .mast button span {
-    font-size: 18px;
   }
   .hero {
     padding: 12px 3% 18px 0;
@@ -436,17 +345,17 @@ const structuredData = {
     transform: rotate(45deg);
     margin: 0 2px 4px 6px;
   }
-  summary span:empty {
+  summary [data-count]:empty {
     display: none;
   }
-  summary span,
+  summary [data-count],
   .tabs span {
     font-size: 12px;
     background: #e7ebef;
     padding: 1px 6px;
     border-radius: 5px;
   }
-  summary span,
+  summary [data-count],
   .tabs button[aria-pressed="true"] span {
     background: #d8f6ad;
   }
@@ -564,6 +473,7 @@ const structuredData = {
     font-weight: 750;
   }
   footer {
+    flex-wrap: wrap;
     padding: 32px 0;
     color: var(--muted);
   }
@@ -592,28 +502,6 @@ const structuredData = {
     }
   }
   @media (max-width: 730px) {
-    .mast {
-      height: 70px;
-    }
-    nav {
-      gap: 14px;
-      font-size: 12px;
-    }
-    nav a:first-child {
-      display: none;
-    }
-    .brand {
-      font-size: 20px;
-    }
-    .brand img {
-      width: 27px;
-      height: 27px;
-      margin-right: 6px;
-    }
-    .mast button {
-      padding: 7px 10px;
-      font-size: 12px;
-    }
     .hero {
       position: relative;
       padding: 30px 0 23px;
@@ -661,6 +549,7 @@ const structuredData = {
       margin: 14px 0 10px;
       flex-wrap: wrap;
     }
+    #totalCount { order: 2; flex-basis: 100%; }
     .tabs {
       gap: 12px;
     }
@@ -669,8 +558,7 @@ const structuredData = {
       font-size: 12px;
     }
     .legend,
-    .sort span,
-    #totalCount {
+    .sort span {
       display: none;
     }
     footer {
@@ -680,11 +568,14 @@ const structuredData = {
     }
   }
   @media (max-width: 420px) {
-    nav a {
-      display: none;
-    }
-    .hero p br {
-      display: block;
-    }
+    .stage-label span, .qualifier { display: none; }
+    .tools { display: grid; grid-template-columns: auto auto auto; }
+    .search { grid-column: 1 / -1; min-width: 0; }
+    summary, .check { padding: 0 6px; justify-content: center; }
+    summary [data-count] { padding: 1px 4px; }
+    .search input { font-size: 16px; }
+    #clearFilters { order: 3; }
+    #totalCount { flex: 1 0 65%; }
+    .results-bar { row-gap: 6px; }
   }
 </style>

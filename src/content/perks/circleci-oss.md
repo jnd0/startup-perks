@@ -1,15 +1,11 @@
 ---
 company: CircleCI
-title: CircleCI Open Source Program
-summary: Up to 400,000 free build minutes for open source projects. One of the most robust free CI/CD plans.
-perkType: credit
-amountDisplay: 400,000 free build minutes
-creditValueUsd: 40000
-eligibility: Open source projects and startups building open source software.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "CircleCI for open source"
+summary: "Run open source builds on Linux, Arm and Docker. Build time depends on the resource class."
+perkType: "credit"
+amountDisplay: "Up to 400,000 credits per month"
+eligibility: "Public open source projects on the Free plan. Private startup repositories do not qualify."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
@@ -18,9 +14,16 @@ categories:
   - CI/CD
 applyUrl: https://circleci.com/open-source/
 sourceUrl: https://circleci.com/open-source/
-lastVerified: 2026-02-14
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-CircleCI supports open source projects with one of the most robust free CI/CD plans available. Get up to 400,000 monthly credits for Linux builds. Over 3.6 million open source builds run on CircleCI monthly.
+**How to apply**
+
+Connect your public repository to CircleCI and use the Free plan. Check the project visibility before starting a large build.
+
+**Limits and costs**
+
+Each resource class consumes credits at a different rate. At 10 credits per minute, 400,000 credits cover 40,000 minutes. macOS and Windows builds have a separate 30,000-credit allowance.

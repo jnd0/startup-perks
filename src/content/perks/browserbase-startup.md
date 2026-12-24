@@ -1,25 +1,25 @@
 ---
 company: Browserbase
-title: Browserbase for Startups
-summary: Browser automation infrastructure for AI applications. Scalable browser instances for web scraping, testing, and AI agents.
+title: Browserbase credits through the ElevenLabs Founder Pack
+summary: Founders accepted into the ElevenLabs startup program can request Browserbase credits for browser automation.
 perkType: credit
-amountDisplay: Startup credits
-creditValueUsd: 5000
-eligibility: AI startups building browser-based applications or web automation.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
-regions:
-  - Global
-categories:
-  - AI
-  - Developer Tools
-applyUrl: https://browserbase.com/startups
-sourceUrl: https://browserbase.com/startups
-lastVerified: 2026-02-14
-verified: false
+amountDisplay: Browserbase credits via the ElevenLabs Founder Pack
+eligibility: ElevenLabs startup program participants with access to the Founder Pack.
+fundingStages: [Bootstrapped, Pre-seed, Seed, Series A, Series B, Series B+]
+regions: [Global]
+categories: [AI, Developer Tools]
+applyUrl: https://www.browserbase.com/11labs-founder-pack
+sourceUrl: https://www.browserbase.com/11labs-founder-pack
+lastVerified: 2026-12-24
+changedAt: 2026-12-24
+verified: true
 isActive: true
 ---
 
-Browserbase provides headless browser infrastructure for AI startups. Build reliable web automation, scrape data, and power AI agents with scalable browser instances.
+**How to claim**
+
+If you already have the ElevenLabs Founder Pack, choose **Redeem now** on the Browserbase partner page and submit the redemption form. If you have yet to apply, check the [ElevenLabs startup grant requirements](https://elevenlabs.io/startup-grants) first.
+
+**Limits and costs**
+
+Browserbase does not publish an amount or expiry on the redemption page. Confirm both, along with any charges for usage beyond your allowance, before running browser sessions at scale.

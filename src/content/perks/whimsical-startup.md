@@ -1,11 +1,10 @@
 ---
 company: Whimsical
-title: Whimsical for Startups
-summary: Free 12 months of Whimsical for startups. Everything your startup needs to think, plan, and build—faster.
-perkType: discount
-amountDisplay: 12 months free (6 months if revenue > $1M)
-creditValueUsd: 1000
-eligibility: Startups backed by Whimsical partners. Revenue under $1M gets 12 months free, under 50 employees, new customer.
+title: "Whimsical for Startups"
+summary: "Get unlimited members, boards and documents on the Pro workspace plan."
+perkType: "trial"
+amountDisplay: "3–6 months of Pro free"
+eligibility: "New customers with fewer than 50 employees backed by a Whimsical partner. Bootstrapped teams can request individual review."
 fundingStages:
   - Pre-seed
   - Seed
@@ -18,9 +17,16 @@ categories:
   - Collaboration
 applyUrl: https://whimsical.com/startups
 sourceUrl: https://whimsical.com/startups
-lastVerified: 2026-02-14
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Whimsical is the hub for visual collaboration, where great ideas take shape. Combine whiteboarding, diagramming, and wireframing with documentation to go from brainstorming and prototypes to live products. Startups backed by partners get up to 12 months of Pro for free.
+**How to apply**
+
+Find your fund or accelerator and submit the application for your workspace. If your partner is missing, recommend it to Whimsical.
+
+**Limits and costs**
+
+The offer ends after three to six months without a further commitment. Review the Free plan limits before deciding how many paid editors to keep.

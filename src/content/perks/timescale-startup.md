@@ -1,25 +1,22 @@
 ---
-company: Timescale
-title: Timescale for Startups
-summary: PostgreSQL for time-series and analytics. Build faster with Timescale Cloud.
-perkType: credit
-amountDisplay: Credits vary
-creditValueUsd: 5000
-eligibility: Early-stage startups building time-series or analytics applications.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+company: "Tiger Data"
+title: "Tiger Data cloud trial"
+summary: "Test the managed PostgreSQL service formerly known as Timescale Cloud."
+perkType: "trial"
+amountDisplay: "30 days free"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Database
   - Analytics
-applyUrl: https://www.timescale.com/cloud/
-sourceUrl: https://www.timescale.com/cloud/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.tigerdata.com/pricing"
+sourceUrl: "https://www.tigerdata.com/pricing"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Timescale is PostgreSQL for time-series, events, and analytics. Get the power of a relational database with the speed of a time-series database. Perfect for IoT, analytics, and event tracking workloads.
+Start a trial from pricing. Compare compute, storage and high availability costs for your workload before selecting a paid service.

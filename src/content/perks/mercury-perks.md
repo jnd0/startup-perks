@@ -1,11 +1,10 @@
 ---
 company: Mercury
-title: Mercury Startup Perks
-summary: Curated deals and perk bundles for startups. Banking, credit, and software discounts.
+title: "Mercury partner perks"
+summary: "Access individual software offers through a qualifying Mercury account."
 perkType: discount
-amountDisplay: Various perk bundles
-creditValueUsd: 5000
-eligibility: Mercury account holders. Startups building products.
+amountDisplay: "Partner credits and discounts"
+eligibility: "Approved Mercury customers who also meet the requirements of each partner."
 fundingStages:
   - Pre-seed
   - Seed
@@ -17,10 +16,11 @@ categories:
   - Finance
   - Banking
 applyUrl: https://mercury.com/perks
-sourceUrl: https://mercury.com/perks
-lastVerified: 2026-02-14
-verified: false
+sourceUrl: "https://mercury.com/perks"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Mercury provides curated deals and perk bundles for startups at every stage. Access exclusive credits and discounts on software, systems, and more that help you move faster and smarter. Includes deals from Superhuman, GitHub, and other top tools.
+Sign in to Mercury and open the partner catalog. Check the individual provider’s customer restrictions and redemption deadline before signing up. The combined catalog value is not a cash balance.

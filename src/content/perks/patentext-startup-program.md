@@ -13,6 +13,7 @@ categories: [Legal]
 applyUrl: https://patentext.com/startup-program
 sourceUrl: https://patentext.com/startup-program
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

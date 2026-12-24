@@ -1,25 +1,21 @@
 ---
 company: Wiz
-title: Wiz for Startups
-summary: Cloud security platform for startups. Find and fix cloud security risks in minutes.
-perkType: credit
-amountDisplay: Startup credits
-creditValueUsd: 10000
-eligibility: Early-stage startups building on cloud infrastructure needing security.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Wiz Go for Startups"
+summary: "Request a quote for the Wiz Go cloud security package."
+perkType: "discount"
+amountDisplay: "Startup pricing by request"
+eligibility: "Startups managing cloud infrastructure with a small security team."
+fundingStages: ["Pre-seed", "Seed", "Series A"]
 regions:
   - Global
 categories:
   - Security
   - Cloud
-applyUrl: https://www.wiz.io/lp/startups
-sourceUrl: https://www.wiz.io/lp/startups
-lastVerified: 2026-02-14
+applyUrl: "https://www.wiz.io/lp/startups"
+sourceUrl: "https://www.wiz.io/lp/startups"
+lastVerified: 2026-12-24
 verified: false
 isActive: true
 ---
 
-Wiz provides cloud security for startups, helping find and fix security risks across your cloud environment. Get enterprise-grade cloud security posture management (CSPM) without the enterprise complexity.
+Request a demo and confirm the price for your cloud footprint, support level and contract duration. Wiz does not publish a fixed credit grant on this page.

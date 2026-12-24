@@ -13,6 +13,7 @@ categories: [AI, Developer Tools]
 applyUrl: https://keenable.ai/startups#apply
 sourceUrl: https://keenable.ai/startups
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

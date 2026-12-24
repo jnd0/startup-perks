@@ -13,6 +13,7 @@ categories: [Data, Analytics, Infrastructure]
 applyUrl: https://getbruin.com/startups/
 sourceUrl: https://getbruin.com/startups/
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

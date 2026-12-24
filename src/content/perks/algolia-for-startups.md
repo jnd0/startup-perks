@@ -1,12 +1,12 @@
 ---
 company: Algolia
-title: Algolia startup search credits
-summary: Algolia startup programs can provide search and discovery credits for product teams scaling user-facing search.
-perkType: credit
-amountDisplay: Up to $10,000 in credits (program-dependent)
+title: "Algolia for Startups"
+summary: "Run search and discovery workloads on Algolia for up to a year."
+perkType: "credit"
+amountDisplay: "$10,000 in search credits"
 creditValueUsd: 10000
 currency: USD
-eligibility: Early-stage startups through approved partner channels or direct startup applications.
+eligibility: "New customers founded less than seven years ago with under $15 million raised."
 fundingStages:
   - Pre-seed
   - Seed
@@ -16,11 +16,18 @@ regions:
 categories:
   - Developer Tools
   - Search
-applyUrl: https://www.algolia.com/
-sourceUrl: https://www.algolia.com/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://www.algolia.com/industries/startups"
+sourceUrl: "https://www.algolia.com/industries/startups"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Credit caps and terms can change. Verify current startup package details with Algolia before applying.
+**How to apply**
+
+Use the startup application and provide your company age and funding details. Apply before committing to a paid account.
+
+**Limits and costs**
+
+Credits last 12 months. A steady spend of about $833 per month would use the full grant in a year. Estimate your search requests and records against current prices before the grant ends.

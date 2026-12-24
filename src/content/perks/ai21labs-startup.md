@@ -4,7 +4,6 @@ title: AI21 Labs Startup Program
 summary: Premium language models for startups. Build with Jurassic-2 and Command models.
 perkType: credit
 amountDisplay: Credits vary
-creditValueUsd: 10000
 eligibility: AI startups building applications with language models.
 fundingStages:
   - Pre-seed
@@ -17,9 +16,9 @@ categories:
   - Developer Tools
 applyUrl: https://www.ai21.com
 sourceUrl: https://www.ai21.com
-lastVerified: 2026-02-14
+lastVerified: 2026-12-24
 verified: false
-isActive: true
+isActive: false
 ---
 
 AI21 Labs provides access to their premium language models including Jurassic-2 and Command. Startups can build sophisticated AI applications with models designed for reading comprehension, summarization, and text generation.

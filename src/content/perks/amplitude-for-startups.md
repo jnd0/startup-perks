@@ -1,10 +1,10 @@
 ---
 company: Amplitude
-title: Amplitude for Startups analytics benefits
-summary: Amplitude startup offerings can include free usage tiers, credits, or discounted growth plans.
-perkType: mixed
-amountDisplay: Free Growth plan credits (program-dependent)
-eligibility: Startups meeting plan or partner criteria for startup-oriented onboarding programs.
+title: "Amplitude for Startups"
+summary: "Use product analytics with unlimited teammates in the first year. No payment card is required."
+perkType: "discount"
+amountDisplay: "One year of Growth features free"
+eligibility: "Companies with fewer than 20 employees and less than $10 million in funding."
 fundingStages:
   - Pre-seed
   - Seed
@@ -15,10 +15,17 @@ categories:
   - Analytics
   - Product
 applyUrl: https://amplitude.com/startups
-sourceUrl: https://amplitude.com/
-lastVerified: 2026-02-06
-verified: false
+sourceUrl: "https://amplitude.com/startups"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Exact limits differ by package and region. Validate current startup plan terms on official Amplitude pages.
+**How to apply**
+
+Create an account from the startup page, then apply with your company size and funding history.
+
+**Limits and costs**
+
+In year two, choose 40% off the annual Plus plan or move to the free plan with two million events per month. You can keep your data and dashboards on the free plan.

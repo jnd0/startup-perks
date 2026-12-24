@@ -1,11 +1,10 @@
 ---
 company: Together AI
-title: Together AI startup program
-summary: GPU inference credits for AI startups. Fast, affordable inference on open-source models with unified API.
-perkType: credit
-amountDisplay: GPU inference credits
-creditValueUsd: 10000
-eligibility: AI startups building generative AI applications.
+title: "Together AI Startup Accelerator"
+summary: "The accelerator pairs inference credits with engineering time based on the amount raised."
+perkType: "credit"
+amountDisplay: "Up to $50,000 in platform credits"
+eligibility: "Startups applying to the Build, Scale or Grow track with details of their funding."
 fundingStages:
   - Pre-seed
   - Seed
@@ -15,11 +14,19 @@ regions:
 categories:
   - AI
   - Developer Tools
-applyUrl: https://together.ai/
-sourceUrl: https://together.ai/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.together.ai/startup-accelerator"
+sourceUrl: "https://www.together.ai/startup-accelerator"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
+creditValueUsd: 50000
 ---
 
-Together AI provides instant access to state-of-the-art open-source models. Startups get fast inference with a unified API that makes it easy to switch between models and deploy at scale.
+**How to apply**
+
+Report your funding on the accelerator application. Build covers up to $5 million raised, Scale covers $5 million to $10 million and Grow is for teams above $10 million.
+
+**Limits and costs**
+
+The respective caps are $15,000, $30,000 and $50,000, with three, six or ten hours of engineering help. Reserved GPU clusters are excluded. Confirm expiration and usage rates with your award.

@@ -1,25 +1,25 @@
 ---
 company: Mistral AI
 title: Mistral AI Ambassador Program
-summary: Free API credits and early access for startups building with Mistral models. Six-month ambassador program with VIP recognition.
+summary: Selected ambassadors receive Studio API credits and early access to features in exchange for at least six months of community work.
 perkType: credit
-amountDisplay: Free API credits + early access
-creditValueUsd: 5000
-eligibility: Startups building AI applications with Mistral models and interested in joining the ambassador program.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
-regions:
-  - Global
-categories:
-  - AI
-  - Developer Tools
-applyUrl: https://mistral.ai/
-sourceUrl: https://mistral.ai/
-lastVerified: 2026-02-14
-verified: false
+amountDisplay: Free Mistral API credits for ambassadors
+eligibility: Individual builders with AI or machine learning experience, knowledge of Mistral models and a record of helping the developer community.
+fundingStages: [Bootstrapped, Pre-seed, Seed, Series A, Series B, Series B+]
+regions: [Global]
+categories: [AI, Developer Tools]
+applyUrl: https://tally.so/r/GxjKqo
+sourceUrl: https://docs.mistral.ai/resources/ambassadors
+lastVerified: 2026-12-24
+changedAt: 2026-12-24
+verified: true
 isActive: true
 ---
 
-Mistral AI Ambassador Program provides equity-free benefits including free API credits, early access to new features, and VIP recognition. Six-month program for AI builders.
+**How to apply**
+
+Share examples of your work with Mistral, such as a tutorial, talk or open source project. Explain how you will support other developers. Mistral may invite shortlisted applicants to an interview.
+
+**Commitment and limits**
+
+Ambassadors help developers, create educational materials, attend events and give product feedback. The six months refer to the minimum commitment. Mistral does not publish the credit amount or expiry. Confirm permitted uses before budgeting for production workloads.

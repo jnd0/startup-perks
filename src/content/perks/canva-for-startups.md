@@ -1,10 +1,10 @@
 ---
 company: Canva
-title: Canva for Startups design plan benefits
-summary: Canva startup programs can provide free or discounted access to pro collaboration and brand tooling.
+title: Canva for Startups
+summary: Canva describes its design tools for startups and links to the Free plan. The page does not confirm the previously listed free Pro benefit.
 perkType: discount
-amountDisplay: Free Pro access (program-dependent)
-eligibility: Eligible startups through approved startup partnerships or direct qualification.
+amountDisplay: No confirmed Pro discount
+eligibility: Canva lists standard plans for individuals and teams.
 fundingStages:
   - Pre-seed
   - Seed
@@ -14,11 +14,11 @@ regions:
 categories:
   - Design
   - Marketing
-applyUrl: https://www.canva.com/
-sourceUrl: https://www.canva.com/
-lastVerified: 2026-02-06
+applyUrl: https://www.canva.com/solutions/startups/
+sourceUrl: https://www.canva.com/solutions/startups/
+lastVerified: 2026-12-24
 verified: false
-isActive: true
+isActive: false
 ---
 
-Program details can differ by partner and geography. Confirm current Canva startup plan terms before enrollment.
+Before restoring this offer, confirm the free Pro period, partner requirements and claim link with Canva.

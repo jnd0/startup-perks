@@ -1,25 +1,22 @@
 ---
 company: Mailchimp
-title: Mailchimp Free Plan
-summary: Free marketing platform for startups. Email marketing, automation, and analytics.
-perkType: trial
-amountDisplay: Free plan available
-creditValueUsd: 1000
-eligibility: Early-stage startups needing email marketing tools.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Mailchimp Free Marketing plan"
+summary: "Email up to 250 contacts using one audience and one owner seat."
+perkType: "free"
+amountDisplay: "500 sends per month"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Marketing
   - Email
-applyUrl: https://mailchimp.com/pricing/free-details/
-sourceUrl: https://mailchimp.com/pricing/free-details/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://mailchimp.com/help/about-mailchimp-pricing-plans/"
+sourceUrl: "https://mailchimp.com/help/about-mailchimp-pricing-plans/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Mailchimp offers a free plan for startups to get started with email marketing. Includes marketing automation, audience insights, and basic analytics. Scale up as your startup grows.
+Select Free at signup. The daily limit is 250 sends, so two campaigns to a list of 250 use the entire monthly allowance.

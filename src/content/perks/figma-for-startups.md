@@ -1,24 +1,22 @@
 ---
 company: Figma
-title: Figma for Startups design collaboration benefits
-summary: Figma for Startups offers qualifying startups discounted or free access to professional design collaboration tooling.
-perkType: discount
-amountDisplay: Free Professional plan for up to 1 year (program-dependent)
-eligibility: Early-stage startups, often through approved startup partners or accelerator networks.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Figma Starter"
+summary: "Use unlimited drafts and a limited set of Figma features."
+perkType: "free"
+amountDisplay: "Free Starter plan"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Design
   - Collaboration
-applyUrl: https://www.figma.com/
-sourceUrl: https://www.figma.com/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://www.figma.com/pricing/"
+sourceUrl: "https://www.figma.com/pricing/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Program details may vary by geography and partner relationship. Confirm current eligibility and term length before applying.
+Select Starter. AI usage is capped at 150 credits a day and 500 a month. Paid collaboration features require an upgrade.

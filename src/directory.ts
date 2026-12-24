@@ -1,3 +1,5 @@
+import { categoryName, stageName, compareValue, matchesSearch, searchTerms } from "./catalog";
+
 export function initDirectory() {
   const grid = document.getElementById("resultsGrid");
   if (!grid) return;
@@ -23,11 +25,14 @@ export function initDirectory() {
   verified.checked = params.has("verified");
   sort.value = params.get("sort") || "credit-desc";
   if (!sort.value) sort.value = "credit-desc";
-  for (const box of checks) box.checked = params.getAll(box.name).includes(box.value);
-  if (params.get("openModal") === "true") input("openSubmitModalBtn").click();
+  for (const box of checks) {
+    const normalize = box.name === "stage" ? stageName : categoryName;
+    box.checked = params.getAll(box.name).some(value => normalize(value).toLowerCase() === box.value);
+  }
 
   function render() {
-    const query = search.value.trim().toLowerCase();
+    const query = search.value.trim();
+    const terms = searchTerms(query);
     const url = new URL(location.href);
     for (const key of ["q", "category", "stage", "saved", "verified", "sort"]) url.searchParams.delete(key);
     if (query) url.searchParams.set("q", search.value);
@@ -60,7 +65,7 @@ export function initDirectory() {
     const visible = cards.filter((card) => {
       const d = card.dataset;
       card.hidden = !!(
-        (query && !d.search?.includes(query)) ||
+        !matchesSearch(d.search ?? "", terms) ||
         (onlySaved && !saved.has(d.slug!)) ||
         (verified.checked && d.verified !== "true") ||
         !matches(categories, d.categories) ||
@@ -74,10 +79,12 @@ export function initDirectory() {
           return Number(b.lastVerified) - Number(a.lastVerified);
         case "company-asc":
           return a.company!.localeCompare(b.company!);
-        case "credit-asc":
-          return Number(a.credit) - Number(b.credit);
         default:
-          return Number(b.credit) - Number(a.credit);
+          return compareValue(
+            a.credit === undefined ? undefined : Number(a.credit),
+            b.credit === undefined ? undefined : Number(b.credit),
+            sort.value === "credit-asc",
+          );
       }
     });
     if (visible.some((c, i) => c !== grid!.children[i])) grid!.prepend(...visible);

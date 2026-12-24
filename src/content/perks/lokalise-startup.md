@@ -1,25 +1,22 @@
 ---
 company: Lokalise
-title: Lokalise for Startups
-summary: Translation management for global startups. Automate and collaborate on all localization projects.
-perkType: discount
-amountDisplay: Startup discount
-creditValueUsd: 3000
-eligibility: Early-stage startups needing translation and localization.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Lokalise Enterprise trial"
+summary: "Try Enterprise translation features without entering card details."
+perkType: "trial"
+amountDisplay: "14 days free"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Localization
   - Productivity
-applyUrl: https://lokalise.com/
-sourceUrl: https://lokalise.com/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://lokalise.com/pricing/"
+sourceUrl: "https://lokalise.com/pricing/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Lokalise is the most user-friendly localization platform trusted by 3000+ companies. Startups get access to flexible pricing, unlimited translator seats, and transparent usage-based pricing. Accelerate international growth with automated translation workflows.
+Create a trial and import a sample project. A paid plan is required to continue after the two weeks.

@@ -12,6 +12,7 @@ categories: [Monitoring, Developer Tools]
 applyUrl: https://fivenines.io/partners/startupperks
 sourceUrl: https://fivenines.io/partners/startupperks
 lastVerified: 2026-12-24
+changedAt: 2026-12-24
 verified: true
 isActive: true
 ---

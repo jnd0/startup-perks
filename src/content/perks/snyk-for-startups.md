@@ -1,24 +1,22 @@
 ---
 company: Snyk
-title: Snyk for Startups security scanning benefits
-summary: Snyk startup offerings can provide free or discounted security scanning access for early product teams.
-perkType: discount
-amountDisplay: Free security scanning tier (program-dependent)
-eligibility: Early-stage startups through direct startup qualification or approved partner channels.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Snyk Free plan"
+summary: "Scan code, dependencies, containers and infrastructure configurations with product-specific test limits."
+perkType: "free"
+amountDisplay: "Free security scanning"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Security
   - Developer Tools
-applyUrl: https://snyk.io/
-sourceUrl: https://snyk.io/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://snyk.io/plans/"
+sourceUrl: "https://snyk.io/plans/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Plan limits and included features vary by program. Confirm current startup terms with Snyk before planning long-term usage.
+Choose Free on the plans page. Compare test limits for each scanner against your expected build frequency.

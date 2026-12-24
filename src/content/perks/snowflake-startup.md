@@ -1,11 +1,10 @@
 ---
 company: Snowflake
-title: Snowflake for Startups
-summary: Enterprise-grade data cloud for startups. Power the next generation of AI applications with scalable data infrastructure.
-perkType: credit
-amountDisplay: Credits vary
-creditValueUsd: 20000
-eligibility: Early-stage startups building data-intensive applications or AI products.
+title: "Snowflake for Startups"
+summary: "Qualifying companies can get free usage when they sign their first Snowflake contract."
+perkType: "credit"
+amountDisplay: "Free usage on a first contract"
+eligibility: "Startups building on Snowflake, subject to program approval and first-contract terms."
 fundingStages:
   - Pre-seed
   - Seed
@@ -19,9 +18,16 @@ categories:
   - AI
 applyUrl: https://www.snowflake.com/en/why-snowflake/startup-program/
 sourceUrl: https://www.snowflake.com/en/why-snowflake/startup-program/
-lastVerified: 2026-02-14
-verified: false
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Snowflake for Startups provides enterprise-grade scalability, powerful native-AI capabilities, and direct access to a global network of customers, investors, and partners. Register your interest to join thousands of startups powering their growth with Snowflake.
+**How to apply**
+
+Register interest through the startup program before signing a contract. Describe the data workload you plan to run.
+
+**Limits and costs**
+
+Ask for the included usage, expiration date, minimum commitment and rate after the allowance. Snowflake does not publish a single dollar grant for every startup.

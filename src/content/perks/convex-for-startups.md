@@ -1,10 +1,10 @@
 ---
 company: Convex
-title: Convex for Startups backend program
-summary: Convex for Startups offers early-stage teams free Convex Professional access and discounted usage fees.
-perkType: mixed
-amountDisplay: Up to 1 year free Professional plan plus 30% off usage fees up to $30,000
-eligibility: Early-stage startups (Series A or earlier) with fewer than 20 employees, under 3 years old, and less than $3M raised.
+title: "Convex for Startups"
+summary: "Convex waives seat fees and discounts metered usage, subject to a $30,000 cap."
+perkType: "mixed"
+amountDisplay: "Up to a year of Professional and 30% off usage"
+eligibility: "Through Series A, under three years old, fewer than 20 employees and less than $3 million raised. A live site and company profile are required."
 fundingStages:
   - Pre-seed
   - Seed
@@ -17,9 +17,16 @@ categories:
   - AI
 applyUrl: https://www.convex.dev/startups
 sourceUrl: https://www.convex.dev/startups
-lastVerified: 2026-02-06
+lastVerified: 2026-12-24
 verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Program terms are listed on Convex's official startup page and may change over time. Re-check eligibility and discount limits before applying.
+**How to apply**
+
+Add a card to a Starter or higher account, then apply with your company profile, funding and evidence of traction.
+
+**Limits and costs**
+
+Usage charges still apply. For example, $100 of eligible usage costs $70 while the discount is active. Confirm how the cap applies and check seat prices before the year ends.

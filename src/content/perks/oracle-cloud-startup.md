@@ -1,26 +1,24 @@
 ---
 company: Oracle Cloud
-title: Oracle for Startups
-summary: Cloud credits and mentorship for startups. Build on Oracle's global cloud infrastructure.
-perkType: credit
-amountDisplay: Credits vary
-creditValueUsd: 10000
-eligibility: Early-stage startups building on cloud infrastructure.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
+title: "Oracle Cloud Free Tier"
+summary: "Try OCI services for 30 days alongside the separate Always Free allowance."
+perkType: "trial"
+amountDisplay: "$300 in trial credits for 30 days"
+eligibility: "Available through the public plan without a startup referral."
+fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
 categories:
   - Cloud
   - Database
   - Infrastructure
-applyUrl: https://www.oracle.com/cloud/oracle-for-startups/
-sourceUrl: https://www.oracle.com/cloud/oracle-for-startups/
-lastVerified: 2026-02-14
-verified: false
+applyUrl: "https://www.oracle.com/cloud/free/"
+sourceUrl: "https://www.oracle.com/cloud/free/"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
+creditValueUsd: 300
 ---
 
-Oracle for Startups provides cloud credits, technical mentorship, and access to Oracle's global infrastructure. Build powerful applications with enterprise-grade database and cloud services.
+Create a Free Tier account. Review which resources qualify for Always Free before the credit expires. Upgrading to Pay As You Go enables billing for usage above those limits.

@@ -1,10 +1,10 @@
 ---
 company: Auth0
-title: Auth0 for Startups identity credits
-summary: Auth0 startup offerings can include credits and free usage tiers for authentication and identity workflows.
-perkType: mixed
-amountDisplay: Credits and free MAU tiers (program-dependent)
-eligibility: Qualifying startups through direct startup criteria or approved partner ecosystems.
+title: "Auth0 for Startups"
+summary: "Add enterprise login features for up to 100,000 monthly active users."
+perkType: "discount"
+amountDisplay: "One year of B2B Professional free"
+eligibility: "Venture-backed companies incorporated less than two years ago with under $5 million raised and under $1 million ARR. Paid Auth0 or Okta customers and past participants are excluded."
 fundingStages:
   - Pre-seed
   - Seed
@@ -14,11 +14,18 @@ regions:
 categories:
   - Security
   - Developer Tools
-applyUrl: https://auth0.com/
-sourceUrl: https://auth0.com/
-lastVerified: 2026-02-06
-verified: false
+applyUrl: "https://auth0.com/startups"
+sourceUrl: "https://auth0.com/startups"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Included MAUs, credits, and duration can vary. Confirm the current startup package before implementation planning.
+**How to apply**
+
+Build on Free first. When you need features such as enterprise multi-factor authentication, apply with your incorporation date, funding and revenue.
+
+**Limits and costs**
+
+The year includes five enterprise connections. Before it ends, check the paid plan price for your active user count and the connections you need to keep.

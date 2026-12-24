@@ -1,10 +1,10 @@
 ---
 company: Typeform
-title: Typeform for Startups form plan discounts
-summary: Typeform startup offers may include free periods or discounted plans for form and survey workflows.
-perkType: discount
-amountDisplay: Free or discounted plans (program-dependent)
-eligibility: Early-stage startups through startup partner programs or direct startup qualification.
+title: "Typeform for Startups"
+summary: "Eligible early-stage teams can apply for a discount on Typeform."
+perkType: "discount"
+amountDisplay: "Up to 75% off"
+eligibility: "Non-paying companies under five years old with fewer than 50 employees and less than $5 million raised."
 fundingStages:
   - Pre-seed
   - Seed
@@ -15,10 +15,17 @@ categories:
   - Product
   - Marketing
 applyUrl: https://www.typeform.com/typeform-startups
-sourceUrl: https://www.typeform.com/
-lastVerified: 2026-02-06
-verified: false
+sourceUrl: "https://www.typeform.com/typeform-startups"
+lastVerified: 2026-12-24
+verified: true
 isActive: true
+changedAt: 2026-12-24
 ---
 
-Offer terms and plan limits vary over time. Check current startup benefits before committing.
+**How to apply**
+
+Apply before upgrading. Include company age, funding and headcount.
+
+**Limits and costs**
+
+Check which plan and response allowance are included in the approval, plus the renewal date and price.
