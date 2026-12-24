@@ -1,24 +1,25 @@
 ---
 company: Gusto
-title: Gusto for Startups
-summary: Gusto describes payroll for startups without a specific startup discount or redemption process. Check any partner promotion separately.
+title: Gusto payroll discount through Brex
+summary: Brex customers can save half the cost of their first year of Gusto service on any plan.
 perkType: discount
-amountDisplay: No confirmed startup discount
-eligibility: Gusto lists its standard payroll options for new businesses.
-fundingStages:
-  - Pre-seed
-  - Seed
-  - Series A
-regions:
-  - Global
-categories:
-  - HR
-  - Payroll
-applyUrl: https://gusto.com/product/solutions/size/start-up-payroll
-sourceUrl: https://gusto.com/product/solutions/size/start-up-payroll
+amountDisplay: 50% off Gusto for one year via Brex
+eligibility: Brex customers with access to the Gusto offer in Day Zero Stack. Check eligibility for your payroll setup before signing up.
+fundingStages: [Bootstrapped, Pre-seed, Seed, Series A, Series B, Series B+]
+regions: [United States]
+categories: [HR, Payroll]
+applyUrl: https://www.brex.com/dayzerostack
+sourceUrl: https://www.brex.com/support/brex-partner-perks
 lastVerified: 2026-12-24
-verified: false
-isActive: false
+changedAt: 2026-12-24
+verified: true
+isActive: true
 ---
 
-Before restoring this offer, confirm a startup-specific discount, its duration and the redemption steps with Gusto.
+**How to claim**
+
+In your Brex dashboard, open Rewards → Perks and discounts. Filter for Day Zero Stack, choose Gusto and follow the redemption instructions before purchasing a plan. Ask your Brex admin if you cannot see the offer.
+
+**Limits and costs**
+
+The discount covers the first year of service. Check which fees and add-ons qualify and get the full monthly price for your headcount before committing.
