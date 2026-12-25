@@ -2,6 +2,7 @@ import { categoryName, stageName, compareValue, matchesSearch, searchTerms } fro
 
 interface IndexedCard {
   el: HTMLElement;
+  initialIndex: number;
   slug: string;
   search: string;
   categories: Set<string>;
@@ -33,14 +34,27 @@ export function initDirectory() {
   const checks = Array.from(document.querySelectorAll<HTMLInputElement>(".choices input"));
   const menus = document.querySelectorAll("details[name=filters]");
 
-  const items: IndexedCard[] = Array.from(grid.querySelectorAll<HTMLElement>(".perk-row")).map((el) => {
+  const items: IndexedCard[] = Array.from(grid.querySelectorAll<HTMLElement>(".perk-row")).map((el, initialIndex) => {
     const d = el.dataset;
     const rawCategories = d.categories ?? "";
     const rawStages = d.stages ?? "";
+    const companyText = el.querySelector(".company strong")?.textContent ?? "";
+    const amountText = el.querySelector(".offer h3")?.textContent ?? "";
+    const summaryText = el.querySelector(".offer p")?.textContent ?? "";
     return {
       el,
+      initialIndex,
       slug: d.slug ?? "",
-      search: `${el.textContent ?? ""} ${d.search ?? ""} ${rawCategories.replaceAll("|", " ")} ${rawStages.replaceAll("|", " ")}`.toLowerCase(),
+      search: [
+        companyText,
+        amountText,
+        summaryText,
+        d.search ?? "",
+        rawCategories.replaceAll("|", " "),
+        rawStages.replaceAll("|", " "),
+      ]
+        .join(" ")
+        .toLowerCase(),
       categories: new Set(rawCategories ? rawCategories.split("|") : []),
       stages: new Set(rawStages ? rawStages.split("|") : []),
       verified: d.verified === "true",
@@ -113,14 +127,19 @@ export function initDirectory() {
     if (sort.value === appliedSort) return;
     appliedSort = sort.value;
     items.sort((a, b) => {
+      let diff = 0;
       switch (appliedSort) {
         case "recently-verified":
-          return b.lastVerified - a.lastVerified;
+          diff = b.lastVerified - a.lastVerified;
+          break;
         case "company-asc":
-          return a.company.localeCompare(b.company);
+          diff = a.company.localeCompare(b.company);
+          break;
         default:
-          return compareValue(a.credit, b.credit, appliedSort === "credit-asc");
+          diff = compareValue(a.credit, b.credit, appliedSort === "credit-asc");
+          break;
       }
+      return diff || a.initialIndex - b.initialIndex;
     });
     const frag = document.createDocumentFragment();
     for (const item of items) frag.append(item.el);

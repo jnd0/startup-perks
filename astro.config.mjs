@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { outboundUrl } from './shared/outbound-url.mjs';
-import { providerIconSvg, providerLogo } from './shared/provider-logo.mjs';
+import { providerIconSvg } from './shared/provider-logo.mjs';
 
 const site = process.env.PUBLIC_SITE_URL ?? 'https://startup-perks.com';
 
@@ -92,21 +92,21 @@ function tagOutboundLinks() {
 }
 
 function iconLogos() {
-  const resolveReferencedIcons = (rootDir) => {
-    const perksDir = path.join(rootDir, 'src/content/perks');
+  const collectRenderedIcons = (rootDir) => {
     const names = new Set();
-    if (!fs.existsSync(perksDir)) return names;
-    for (const file of fs.readdirSync(perksDir)) {
-      if (!file.endsWith('.md')) continue;
-      const raw = fs.readFileSync(path.join(perksDir, file), 'utf8');
-      const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-      if (!frontmatter) continue;
-      const companyMatch = frontmatter[1].match(/^company:\s*(?:['"](.+?)['"]|(.+?))\s*$/m);
-      const company = (companyMatch?.[1] ?? companyMatch?.[2] ?? '').trim();
-      if (!company) continue;
-      const logo = providerLogo(company);
-      if (logo?.startsWith('/logos/svg/')) {
-        names.add(logo.slice('/logos/svg/'.length, -'.svg'.length));
+    const stack = [rootDir];
+    while (stack.length > 0) {
+      const current = stack.pop();
+      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+        const fullPath = path.join(current, entry.name);
+        if (entry.isDirectory()) {
+          stack.push(fullPath);
+        } else if (entry.name.endsWith('.html')) {
+          const html = fs.readFileSync(fullPath, 'utf8');
+          for (const match of html.matchAll(/\/logos\/svg\/([a-z0-9-]+)\.svg/g)) {
+            names.add(match[1]);
+          }
+        }
       }
     }
     return names;
@@ -132,9 +132,10 @@ function iconLogos() {
         });
       },
       'astro:build:done': ({ dir }) => {
-        const outDir = path.join(fileURLToPath(dir), 'logos', 'svg');
-        const names = resolveReferencedIcons(process.cwd());
+        const distDir = fileURLToPath(dir);
+        const names = collectRenderedIcons(distDir);
         if (names.size === 0) return;
+        const outDir = path.join(distDir, 'logos', 'svg');
         fs.mkdirSync(outDir, { recursive: true });
         for (const name of names) {
           const svg = providerIconSvg(name);
