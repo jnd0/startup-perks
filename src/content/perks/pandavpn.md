@@ -8,14 +8,15 @@ eligibility: First purchase of the qualifying 12-month Personal plan during the 
 fundingStages: [Bootstrapped, Pre-seed, Seed, Series A, Series B]
 regions: [Global]
 categories: [Security, Productivity]
-applyUrl: https://www.pandavpnpro.com/pricing
+applyUrl: https://pandavpnpro.com/r/129624853
+affiliate: true
 sourceUrl: https://www.pandavpnpro.com/pricing
 lastVerified: 2026-12-25
 verified: true
 isActive: true
 ---
 
-Choose the 12 + 12 month option and check the total and service period before paying. Renewal is automatic unless you cancel. The second payment covers one year, half the length of the introductory term.
+Open **Pricing** on PandaVPN’s website. Choose the 12 + 12 month option and check the total and service period before paying. Renewal is automatic unless you cancel. The second payment covers one year, half the length of the introductory term.
 
 **For teams**
 
