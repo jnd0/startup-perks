@@ -83,6 +83,7 @@ How it works:
 
 - An Astro integration in `astro.config.mjs` regenerates `functions/go/_map.ts` on every build. It maps every active perk id to its tagged `applyUrl`, so adding a perk makes it trackable automatically. Set `DISABLE_REDIRECTS=1` at build time to fall back to direct provider links.
 - All outbound website links, including provider buttons, official sources, Markdown links and GitHub submissions, include `utm_source=startup-perks.com` unless the URL already has a source tag. The tag is also present on direct links when redirects are disabled. The site does not forward visitor query parameters.
+- For a commission-earning link, set `affiliate: true` alongside the provider-issued `applyUrl` and keep `sourceUrl` as the direct official page. This displays a disclosure next to the button and marks it with `rel="sponsored"`. A source tag alone does not earn commission.
 - The production Worker (`worker/index.ts`, wired up by `wrangler.jsonc` via `main` + the `ASSETS` binding) serves static assets first and handles `/go/*` requests itself, so redirects work on the deployed Worker.
 - `bun run dev` handles `/go/*` with a dev-server middleware injected by the same integration (redirect only, no counting).
 - Cloudflare Pages deployments are also supported via `functions/go/[slug].ts`.

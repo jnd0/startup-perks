@@ -10,11 +10,13 @@ regions: [Global]
 categories: [Security, Productivity]
 applyUrl: https://www.pandavpnpro.com/pricing
 sourceUrl: https://www.pandavpnpro.com/pricing
-lastVerified: 2026-12-24
+lastVerified: 2026-12-25
 verified: true
 isActive: true
 ---
 
 Choose the 12 + 12 month option and check the total and service period before paying. Renewal is automatic unless you cancel. The second payment covers one year, half the length of the introductory term.
 
-Teams needing 15 to 500 simultaneous connections can compare the [Business plan](https://www.pandavpnpro.com/purchase-business). It uses a shared account and a separate per-device price. The extra year applies only to Personal.
+**For teams**
+
+The [Business plan](https://www.pandavpnpro.com/purchase-business) covers 15 to 500 simultaneous connections on a shared account. For example, 20 connections cost $99.99 a year, about $0.42 per connection per month. Choose your team size in the calculator to check the current price. The annual discount applies automatically, with no promo code required. The extra 12 months apply only to Personal.

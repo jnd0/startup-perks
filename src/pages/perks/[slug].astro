@@ -169,7 +169,18 @@ const structuredData = {
         </div>
         
         <div class="header-action-box">
-          {data.isActive ? <a href={trackedSlug ? `/go/${trackedSlug}/` : outboundUrl(data.applyUrl)} target="_blank" rel="noopener noreferrer" class="button button-primary large">
+          {data.isActive && data.affiliate && (
+            <p class="action-note" id="affiliate-note">
+              StartupPerks may earn a commission if you buy through this link.
+            </p>
+          )}
+          {data.isActive ? <a
+            href={trackedSlug ? `/go/${trackedSlug}/` : outboundUrl(data.applyUrl)}
+            target="_blank"
+            rel={data.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+            aria-describedby={data.affiliate ? "affiliate-note" : undefined}
+            class="button button-primary large"
+          >
             Visit provider
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a> : <a class="button" href="/">Browse active perks</a>}
@@ -340,10 +351,11 @@ const structuredData = {
   }
 
   .action-note {
-    font-size: 0.8rem;
+    max-width: 29ch;
+    margin: 0 0 .75rem;
     color: var(--muted);
-    margin-top: 1rem;
-    font-family: var(--font-mono);
+    font-size: .9rem;
+    line-height: 1.45;
   }
 
   .grid-layout {

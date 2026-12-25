@@ -10,7 +10,7 @@ regions: [Global]
 categories: [Marketing, AI, Research]
 applyUrl: https://audienceanalysis.ai/register
 sourceUrl: https://audienceanalysis.ai/plans
-lastVerified: 2026-12-24
+lastVerified: 2026-12-25
 verified: true
 isActive: true
 ---

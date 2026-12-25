@@ -18,6 +18,7 @@ const perks = defineCollection({
     regions: z.array(z.string().min(2)).default(["Global"]),
     categories: z.array(z.string().min(2)).min(1),
     applyUrl: z.string().url(),
+    affiliate: z.boolean().default(false),
     sourceUrl: z.string().url(),
     lastVerified: z.coerce.date(),
     changedAt: z.coerce.date().optional(),

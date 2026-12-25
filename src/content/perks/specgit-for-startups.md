@@ -11,7 +11,7 @@ regions: [Global]
 categories: [Developer Tools, Collaboration]
 applyUrl: https://specgit.com/startups?utm_source=startup-perks.com&utm_medium=directory&utm_campaign=startup-program
 sourceUrl: https://specgit.com/startups
-lastVerified: 2026-12-24
+lastVerified: 2026-12-25
 verified: true
 isActive: true
 ---
