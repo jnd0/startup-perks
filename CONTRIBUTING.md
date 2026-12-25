@@ -72,3 +72,9 @@ bun run build
 
 - Code contributions are licensed under `Apache-2.0`.
 - Perk/content contributions in `src/content/perks/` are licensed under `CC BY 4.0`.
+
+## Provider logos
+
+The directory matches logos by company name, so multiple offers can share a logo. It uses a local PNG first, then the bundled Iconify Logos collection, then the company initial.
+
+To add a missing logo, use the provider’s official icon on a transparent or white background. Check that it reads clearly at 27 × 27 pixels. Save an optimized PNG in `public/logos/` (for example, `PandaVPN` becomes `pandavpn.png` and `X-HR` becomes `x-hr.png`). Record its source in `src/provider-logos.json` using the filename without the extension as the key. Source URLs are for attribution only. The site serves icons locally.

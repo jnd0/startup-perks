@@ -37,7 +37,7 @@ const searchable = [
   data-last-verified={String(data.lastVerified.getTime())}
 >
   <div class="company">
-    <ProviderMark company={data.company} slug={perk.id} />
+    <ProviderMark company={data.company} />
     <div>
       <strong>{data.company}</strong>
       {recentlyVerified(data) && (

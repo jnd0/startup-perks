@@ -1,29 +1,12 @@
 ---
-import { icons } from "@iconify-json/logos";
-const { company, slug } = Astro.props;
-const aliases: Record<string, string> = {
-  "x-hr-work-os": "shor",
-  "google-for-startups-cloud": "google-cloud",
-  "github-copilot-for-startups": "github",
-  "twilio-segment-for-startups": "segment",
-  "microsoft-founders-hub": "microsoft",
-  "aws-activate": "aws",
-  "mistral-ai-ambassador": "mistral-ai",
-  "newrelic-freetier": "new-relic",
-  "ibm-cloud-startup": "ibm",
-};
-const localLogos: Record<string, string> = {
-  "specgit-for-startups": "/logos/specgit.png",
-};
-const name = aliases[slug] || slug.split("-")[0];
-const mark = icons.icons[name + "-icon"] ?? icons.icons[name];
-const iconSrc =
-  mark &&
-  "data:image/svg+xml," +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mark.width ?? icons.width ?? 16} ${mark.height ?? icons.height ?? 16}">${mark.body}</svg>`,
-    );
-const src = localLogos[slug] ?? iconSrc;
+import { providerLogo } from "../provider-logo";
+
+interface Props {
+  company: string;
+}
+
+const { company } = Astro.props;
+const src = providerLogo(company);
 ---
 
 <span class="mark" aria-hidden="true">
