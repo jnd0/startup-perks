@@ -2,7 +2,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { outboundUrl } from './shared/outbound-url.mjs';
+import { providerIconSvg, providerLogo } from './shared/provider-logo.mjs';
 
 const site = process.env.PUBLIC_SITE_URL ?? 'https://startup-perks.com';
 
@@ -89,9 +91,64 @@ function tagOutboundLinks() {
   };
 }
 
+function iconLogos() {
+  const resolveReferencedIcons = (rootDir) => {
+    const perksDir = path.join(rootDir, 'src/content/perks');
+    const names = new Set();
+    if (!fs.existsSync(perksDir)) return names;
+    for (const file of fs.readdirSync(perksDir)) {
+      if (!file.endsWith('.md')) continue;
+      const raw = fs.readFileSync(path.join(perksDir, file), 'utf8');
+      const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      if (!frontmatter) continue;
+      const companyMatch = frontmatter[1].match(/^company:\s*(?:['"](.+?)['"]|(.+?))\s*$/m);
+      const company = (companyMatch?.[1] ?? companyMatch?.[2] ?? '').trim();
+      if (!company) continue;
+      const logo = providerLogo(company);
+      if (logo?.startsWith('/logos/svg/')) {
+        names.add(logo.slice('/logos/svg/'.length, -'.svg'.length));
+      }
+    }
+    return names;
+  };
+
+  return {
+    name: 'icon-logos',
+    hooks: {
+      'astro:server:setup': ({ server }) => {
+        server.middlewares.stack.unshift({
+          route: '',
+          handle: (req, res, next) => {
+            const url = req.url ?? '';
+            if (!url.startsWith('/logos/svg/') || !url.endsWith('.svg')) return next();
+            const name = decodeURIComponent(url.slice('/logos/svg/'.length, -'.svg'.length));
+            const svg = providerIconSvg(name);
+            if (!svg) return next();
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+            res.setHeader('Cache-Control', 'public, max-age=604800');
+            res.end(svg);
+          },
+        });
+      },
+      'astro:build:done': ({ dir }) => {
+        const outDir = path.join(fileURLToPath(dir), 'logos', 'svg');
+        const names = resolveReferencedIcons(process.cwd());
+        if (names.size === 0) return;
+        fs.mkdirSync(outDir, { recursive: true });
+        for (const name of names) {
+          const svg = providerIconSvg(name);
+          if (svg) fs.writeFileSync(path.join(outDir, `${name}.svg`), svg);
+        }
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site,
+  build: { inlineStylesheets: 'always' },
   markdown: { rehypePlugins: [tagOutboundLinks] },
-  integrations: [redirectMap(), sitemap({ filter: url => !inactivePerks.has(new URL(url).pathname) })],
+  integrations: [redirectMap(), iconLogos(), sitemap({ filter: url => !inactivePerks.has(new URL(url).pathname) })],
 });

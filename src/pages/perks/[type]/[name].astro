@@ -25,9 +25,9 @@ const filters = new URLSearchParams({ [type]: name.toLowerCase() });
     <h1>{title}</h1>
     <p>{entries.length} {entries.length === 1 ? "offer" : "offers"} · <a href={`/?${filters}`}>Search and filter these perks</a></p>
     <ul>
-      {entries.map(({ id, data }) => (
+      {entries.map(({ id, data }, index) => (
         <li><a href={`/perks/${id}/`}>
-          <div><ProviderMark company={data.company} />{data.company}</div>
+          <div><ProviderMark company={data.company} eager={index < 8} />{data.company}</div>
           <div><strong>{data.amountDisplay}</strong><span>{data.eligibility}</span></div>
         </a></li>
       ))}
