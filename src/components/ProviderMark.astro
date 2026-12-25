@@ -3,14 +3,15 @@ import { providerLogo } from "../provider-logo";
 
 interface Props {
   company: string;
+  eager?: boolean;
 }
 
-const { company } = Astro.props;
+const { company, eager = false } = Astro.props;
 const src = providerLogo(company);
 ---
 
 <span class="mark" aria-hidden="true">
-  {src ? <img src={src} width="27" height="27" alt="" loading="lazy" /> : company.slice(0, 1)}
+  {src ? <img src={src} width="27" height="27" alt="" loading={eager ? "eager" : "lazy"} decoding="async" /> : company.slice(0, 1)}
 </span>
 <style>
   .mark {

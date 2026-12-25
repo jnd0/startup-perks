@@ -2,7 +2,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { outboundUrl } from './shared/outbound-url.mjs';
+import { providerIconSvg } from './shared/provider-logo.mjs';
 
 const site = process.env.PUBLIC_SITE_URL ?? 'https://startup-perks.com';
 
@@ -89,9 +91,65 @@ function tagOutboundLinks() {
   };
 }
 
+function iconLogos() {
+  const collectRenderedIcons = (rootDir) => {
+    const names = new Set();
+    const stack = [rootDir];
+    while (stack.length > 0) {
+      const current = stack.pop();
+      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+        const fullPath = path.join(current, entry.name);
+        if (entry.isDirectory()) {
+          stack.push(fullPath);
+        } else if (entry.name.endsWith('.html')) {
+          const html = fs.readFileSync(fullPath, 'utf8');
+          for (const match of html.matchAll(/\/logos\/svg\/([a-z0-9-]+)\.svg/g)) {
+            names.add(match[1]);
+          }
+        }
+      }
+    }
+    return names;
+  };
+
+  return {
+    name: 'icon-logos',
+    hooks: {
+      'astro:server:setup': ({ server }) => {
+        server.middlewares.stack.unshift({
+          route: '',
+          handle: (req, res, next) => {
+            const url = req.url ?? '';
+            if (!url.startsWith('/logos/svg/') || !url.endsWith('.svg')) return next();
+            const name = decodeURIComponent(url.slice('/logos/svg/'.length, -'.svg'.length));
+            const svg = providerIconSvg(name);
+            if (!svg) return next();
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+            res.setHeader('Cache-Control', 'public, max-age=604800');
+            res.end(svg);
+          },
+        });
+      },
+      'astro:build:done': ({ dir }) => {
+        const distDir = fileURLToPath(dir);
+        const names = collectRenderedIcons(distDir);
+        if (names.size === 0) return;
+        const outDir = path.join(distDir, 'logos', 'svg');
+        fs.mkdirSync(outDir, { recursive: true });
+        for (const name of names) {
+          const svg = providerIconSvg(name);
+          if (svg) fs.writeFileSync(path.join(outDir, `${name}.svg`), svg);
+        }
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site,
+  build: { inlineStylesheets: 'always' },
   markdown: { rehypePlugins: [tagOutboundLinks] },
-  integrations: [redirectMap(), sitemap({ filter: url => !inactivePerks.has(new URL(url).pathname) })],
+  integrations: [redirectMap(), iconLogos(), sitemap({ filter: url => !inactivePerks.has(new URL(url).pathname) })],
 });

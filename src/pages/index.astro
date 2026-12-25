@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PerkCard from "../components/PerkCard.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { compareValue, stages } from "../catalog";
+import launchSvg from "../../public/launch.svg?raw";
 
 const perks = ((await getCollection("perks")) as CollectionEntry<"perks">[])
   .filter((entry: CollectionEntry<"perks">) => entry.data.isActive)
@@ -96,6 +97,13 @@ const structuredData = {
   structuredData={structuredData}
 >
   <main class="page-shell">
+    <svg class="sr-only" aria-hidden="true">
+      <defs>
+        <symbol id="icon-bookmark" viewBox="0 0 24 24">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+        </symbol>
+      </defs>
+    </svg>
     <SiteHeader />
     <section class="hero">
       <div>
@@ -107,7 +115,7 @@ const structuredData = {
           Find offers that fit your stage and save them for later.
         </p>
       </div>
-      <img src="/launch.svg" alt="" width="490" height="230" />
+      <div class="hero-art" aria-hidden="true" set:html={launchSvg} />
     </section>
     <section class="tools" aria-label="Search and filter perks">
       <label class="search">
@@ -173,7 +181,7 @@ const structuredData = {
             fill="none"
             aria-hidden="true"
           >
-            <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+            <use href="#icon-bookmark" />
           </svg>
           Saved <span id="savedCount">0</span>
         </button>
@@ -210,8 +218,8 @@ const structuredData = {
         <span>Startup stage</span>
       </div>
       <div id="resultsGrid">
-        {perks.map((perk) => (
-          <PerkCard perk={perk} />
+        {perks.map((perk, index) => (
+          <PerkCard perk={perk} eager={index < 8} />
         ))}
       </div>
       <div id="emptyState" hidden>
@@ -235,7 +243,7 @@ const structuredData = {
   </main>
   <script>
     import { initDirectory } from "../directory";
-    document.addEventListener("astro:page-load", initDirectory);
+    initDirectory();
   </script>
 </BaseLayout>
 <style>
@@ -270,8 +278,13 @@ const structuredData = {
   .hero {
     padding: 12px 3% 18px 0;
   }
-  .hero img {
+  .hero-art {
     width: 41%;
+    flex-shrink: 0;
+  }
+  .hero-art :global(svg) {
+    display: block;
+    width: 100%;
     height: auto;
   }
   h1 {
@@ -517,11 +530,13 @@ const structuredData = {
     .hero p br {
       display: none;
     }
-    .hero img {
+    .hero-art {
       position: absolute;
       right: -12px;
       top: 32px;
       width: 44%;
+    }
+    .hero-art :global(svg) {
       max-height: 105px;
     }
     .tools {
