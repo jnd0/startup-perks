@@ -4,7 +4,7 @@ title: "Zipline free plan"
 summary: "Run GitHub Actions jobs on hosted Linux runners with a monthly allowance that works on every machine size."
 perkType: "free"
 amountDisplay: "12,000 vCPU-minutes per month"
-eligibility: "Available through the public plan to GitHub organizations and personal accounts, without a startup application."
+eligibility: "Available through the public plan to GitHub organizations, without a startup application."
 fundingStages: ["Bootstrapped", "Pre-seed", "Seed", "Series A", "Series B"]
 regions:
   - Global
