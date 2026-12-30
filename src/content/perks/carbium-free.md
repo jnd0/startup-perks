@@ -28,6 +28,6 @@ Sign up at [carbium.sh](https://carbium.sh) and create an API key. There is no a
 
 The credits do not renew. The free plan has one key, 5 cached reads a second, 5 WebSocket connections and 10 subscriptions. The gRPC stream and webhooks need a paid plan, from $20 a month.
 
-The free quote plan allows 10 requests a second and 600 a minute. Routed trades carry a router fee of 0.05%, or 0.02% between the stablecoins named in the [quote documentation](https://carbium.sh/docs/quote).
+The free quote plan allows 10 requests a second and 600 a minute. Routed trades carry a router fee of 0.05% or less: 0.02% between SOL and USDC, none between USDC and USDT. The [quote documentation](https://carbium.sh/docs/quote) has every rate.
 
 The [terms](https://carbium.sh/terms) list the countries and regions where the service is not available.
